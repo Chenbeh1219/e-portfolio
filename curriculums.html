@@ -3,215 +3,489 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Beh Yi Chen | Curriculums & Events Repository</title>
-  
+  <meta name="theme-color" content="#f1efe8">
+  <title>Beh Yi Chen | Activities & Achievements</title>
   <style>
     :root {
-      --bg-base: #030712;
-      --bg-card: rgba(15, 23, 42, 0.75);
-      --neon-cyan: #06b6d4;
-      --neon-purple: #a855f7;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-glass: rgba(255, 255, 255, 0.1);
+      --paper: #f1efe8;
+      --paper-light: #faf8f2;
+      --paper-deep: #e7e3d8;
+      --ink: #282c27;
+      --muted: #686c62;
+      --sage: #65715a;
+      --sage-dark: #46523f;
+      --sage-wash: #e2e7dc;
+      --rust: #b86c4e;
+      --line: #d9d5c9;
+      --shadow: 0 18px 45px rgba(48, 52, 42, 0.08);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, sans-serif;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      background: var(--bg-base);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 2.5rem 1.5rem;
-      min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.7;
     }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { background: #cbd4c2; color: var(--ink); }
 
-    /* Ambient Glow Orbs */
-    body::before {
-      content: '';
+    /* Menu & Drawer */
+    .menu-icon-btn {
       position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: radial-gradient(circle at 20% 30%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
-                  radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.12) 0%, transparent 40%);
-      z-index: -2;
-      pointer-events: none;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 2.5rem;
-      padding: 0.6rem 1.4rem;
-      background: rgba(6, 182, 212, 0.08);
-      color: var(--neon-cyan);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.25s ease;
-      backdrop-filter: blur(10px);
-    }
-
-    .back-btn:hover {
-      background: var(--neon-cyan);
-      color: #030712;
-      box-shadow: 0 0 25px rgba(6, 182, 212, 0.5);
-      transform: translateY(-2px);
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-
-    h1 {
-      font-size: 3rem;
-      font-weight: 800;
-      letter-spacing: -1px;
-      margin-bottom: 0.8rem;
-      background: linear-gradient(135deg, #f8fafc 30%, var(--neon-cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    h1 span {
-      background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 1.15rem;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .curriculum-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.8rem;
-    }
-
-    .curriculum-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(20px);
-      padding: 1.8rem;
-      border-radius: 16px;
-      border: 1px solid var(--border-glass);
-      text-align: center;
-      transition: all 0.3s ease;
+      z-index: 1003;
+      top: 18px;
+      left: 18px;
+      width: 46px;
+      height: 46px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid rgba(70, 82, 63, 0.22);
+      border-radius: 50%;
+      background: rgba(250, 248, 242, 0.94);
+      box-shadow: 0 5px 18px rgba(40, 44, 39, 0.08);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
     }
+    .menu-icon-btn:hover { transform: translateY(-2px); background: white; }
+    .menu-icon-btn span { width: 17px; height: 1.5px; background: var(--sage-dark); border-radius: 2px; }
 
-    .curriculum-card:hover {
-      border-color: rgba(6, 182, 212, 0.6);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 25px rgba(6, 182, 212, 0.15);
+    .side-drawer {
+      position: fixed;
+      z-index: 1005;
+      inset: 0 auto 0 0;
+      width: min(330px, 86vw);
+      padding: 76px 28px 30px;
+      overflow-y: auto;
+      background: var(--paper-light);
+      border-right: 1px solid var(--line);
+      box-shadow: 18px 0 45px rgba(40, 44, 39, 0.12);
+      transform: translateX(-105%);
+      transition: transform .32s ease;
     }
+    .side-drawer.open { transform: translateX(0); }
+    .drawer-header {
+      margin: 1.5rem 0 .8rem;
+      padding-bottom: .55rem;
+      color: var(--sage-dark);
+      border-bottom: 1px solid var(--line);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .drawer-links { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .drawer-links a {
+      display: block;
+      padding: .65rem .8rem;
+      color: var(--ink);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    .drawer-links a:hover, .drawer-links a.active-page { background: var(--sage-wash); color: var(--sage-dark); font-weight: 600; }
+    .drawer-overlay {
+      position: fixed;
+      z-index: 1004;
+      inset: 0;
+      visibility: hidden;
+      opacity: 0;
+      background: rgba(32, 35, 30, .35);
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .drawer-overlay.active { visibility: visible; opacity: 1; }
 
-    .poster-placeholder {
+    /* Header */
+    .page-header {
+      position: relative;
+      overflow: hidden;
+      padding: 112px 7vw 64px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(184, 108, 78, .10), transparent 28%),
+        radial-gradient(circle at 12% 90%, rgba(101, 113, 90, .11), transparent 30%),
+        var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { width: min(1040px, 100%); margin: 0 auto; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      color: var(--sage-dark);
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s ease;
+    }
+    .back-link:hover { border-bottom-color: var(--sage-dark); }
+    .eyebrow, .section-kicker {
+      color: var(--sage-dark);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .eyebrow::before { width: 26px; height: 1px; background: var(--rust); content: ""; }
+    .page-header h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: 1.02;
+    }
+    .page-header h1 em { color: var(--sage); font-style: italic; }
+    .page-intro { max-width: 580px; margin: 20px 0 0; color: var(--muted); font-size: 1.04rem; }
+
+    /* Main Content & Clickable Poster Cards */
+    main { width: min(1040px, calc(100% - 48px)); margin: 0 auto; }
+    section.content-section { padding: 72px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-heading h2 {
+      margin: 8px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+    }
+    .section-side-note { max-width: 270px; margin: 0 0 4px; color: var(--muted); font-size: .88rem; }
+
+    .grid-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .event-card {
+      position: relative;
+      padding: 18px 18px 22px;
+      background: rgba(250, 248, 242, .85);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: #b9c2b0;
+      background: var(--paper-light);
+      box-shadow: var(--shadow);
+    }
+    .event-card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--rust);
+      content: "";
+      transition: height .22s ease;
+    }
+    .event-card:hover::before { height: 100%; }
+
+    .poster-box {
       width: 100%;
-      height: 180px;
-      background-color: #070b19;
-      border-radius: 10px;
-      margin-bottom: 1.5rem;
-      border: 1px dashed rgba(255,255,255,0.2);
+      aspect-ratio: 3 / 4;
+      background: var(--paper-deep);
+      border: 1px dashed #b9b4a6;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
+      overflow: hidden;
+    }
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+    .event-card:hover .poster-box img { transform: scale(1.03); }
+
+    .event-card h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 400;
+      line-height: 1.25;
+      min-height: 1.6rem;
+    }
+    .event-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+      min-height: 3.2rem;
     }
 
-    .curriculum-card h3 {
-      font-size: 1.2rem;
-      color: var(--neon-cyan);
-      margin-bottom: 0.8rem;
+    /* Poster Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      z-index: 1010;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(32, 35, 30, 0.72);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease;
     }
-
-    .curriculum-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox-panel {
+      position: relative;
+      width: min(520px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      background: var(--paper-light);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
     }
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: var(--sage-dark); color: white; }
+    .lightbox-img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      background: var(--paper-deep);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .lightbox-title { margin: 0 0 8px; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; }
+    .lightbox-desc { margin: 0; color: var(--muted); font-size: .94rem; }
 
-    footer {
-      text-align: center;
-      padding: 4rem 1rem 2rem 1rem;
-      color: var(--text-muted);
-      margin-top: 5rem;
-      border-top: 1px solid var(--border-glass);
-      font-size: 0.9rem;
+    footer { padding: 34px 22px; color: #e9e9de; background: var(--sage-dark); text-align: center; }
+    footer p { margin: 0; font-size: .8rem; letter-spacing: .02em; }
+
+    /* Floating Controls */
+    .lang-floating-btn {
+      position: fixed;
+      z-index: 999;
+      bottom: 20px;
+      left: 20px;
+      padding: 10px 15px;
+      color: var(--sage-dark);
+      background: rgba(250, 248, 242, .96);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      box-shadow: 0 5px 18px rgba(40, 44, 39, .1);
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .lang-floating-btn:hover { transform: translateY(-3px); background: white; }
+    .back-to-top {
+      position: fixed;
+      z-index: 999;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      color: var(--paper-light);
+      background: var(--sage-dark);
+      border-radius: 50%;
+      font-size: 1.15rem;
+      text-decoration: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: var(--rust); }
+
+    @media (max-width: 850px) {
+      .grid-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      .page-header { padding: 92px 24px 48px; }
+      main { width: min(100% - 38px, 540px); }
+      section.content-section { padding: 56px 0; }
+      .section-heading { display: block; }
+      .section-side-note { margin-top: 10px; }
+      .grid-container { grid-template-columns: 1fr; }
+      .lang-floating-btn { bottom: 14px; left: 13px; }
+      .back-to-top { right: 14px; bottom: 14px; }
+      body { padding-bottom: 18px; }
     }
   </style>
 </head>
 <body>
+  <button class="menu-icon-btn" onclick="toggleDrawer()" aria-label="Open navigation menu" aria-controls="sideDrawer" aria-expanded="false" id="menuButton">
+    <span></span><span></span><span></span>
+  </button>
 
-  <div class="container">
-    <a href="index.html" class="back-btn">
-      <span>←</span> Back to Portfolio
-    </a>
+  <aside id="sideDrawer" class="side-drawer" aria-label="Extra navigation">
+    <div class="drawer-header" data-en="More pages" data-ms="Laman lain">More pages</div>
+    <ul class="drawer-links">
+      <li><a href="index.html" data-en="Home" data-ms="Utama">Home</a></li>
+      <li><a href="academics.html" data-en="Academic portfolio" data-ms="Portfolio akademik">Academic portfolio</a></li>
+      <li><a href="projects.html" data-en="Projects" data-ms="Projek">Projects</a></li>
+      <li><a href="curriculums.html" class="active-page" data-en="Activities & achievements" data-ms="Aktiviti & pencapaian">Activities & achievements</a></li>
+    </ul>
+    <div class="drawer-header" data-en="Find me online" data-ms="Hubungi saya">Find me online</div>
+    <ul class="drawer-links">
+      <li><a href="https://github.com/Chenbeh1219" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/beh-yi-chen-098758243/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+      <li><a href="mailto:behyichen1219@gmail.com">Email ↗</a></li>
+    </ul>
+  </aside>
+  <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer()"></div>
 
-    <header>
-      <h1>Co-Curricular & <span>Events</span></h1>
-      <p>My event participation, leadership activities, and extracurricular milestones.</p>
-    </header>
+  <button id="langToggleBtn" class="lang-floating-btn" onclick="toggleLanguage()" type="button">🌐 Bahasa Melayu</button>
+  <a href="#top" id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top">↑</a>
 
-    <div class="curriculum-grid">
-      
-      <!-- Empty Box 1 -->
-      <div class="curriculum-card">
-        <div class="poster-placeholder">
-          [ Insert Event Poster / Image Here ]
+  <header id="top" class="page-header">
+    <div class="header-inner">
+      <a href="index.html" class="back-link" data-en="← Back to home" data-ms="← Kembali ke utama">← Back to home</a>
+      <div class="eyebrow" data-en="CO-CURRICULAR & EVENTS" data-ms="KOKURIKULUM & ACARA">CO-CURRICULAR & EVENTS</div>
+      <h1 data-en="Activities & <em>achievements.</em>" data-ms="Aktiviti & <em>pencapaian.</em>">Activities & <em>achievements.</em></h1>
+      <p class="page-intro" data-en="Click any poster card to view it larger." data-ms="Klik mana-mana kad poster untuk paparan lebih besar.">Click any poster card to view it larger.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker" data-en="01 / Gallery & notes" data-ms="01 / Galeri & catatan">01 / Gallery & notes</div>
+          <h2 data-en="Events joined" data-ms="Acara disertai">Events joined</h2>
         </div>
-        <h3>Event Title 1</h3>
-        <p>Add your event description and details here...</p>
+        <p class="section-side-note" data-en="Add <img src='image/...'> inside each poster box." data-ms="Masukkan <img src='image/...'> di dalam setiap kotak poster.">Add &lt;img src='image/...'&gt; inside each poster box.</p>
       </div>
 
-      <!-- Empty Box 2 -->
-      <div class="curriculum-card">
-        <div class="poster-placeholder">
-          [ Insert Event Poster / Image Here ]
-        </div>
-        <h3>Event Title 2</h3>
-        <p>Add your event description and details here...</p>
-      </div>
+      <div class="grid-container">
+        <article class="event-card" role="button" tabindex="0" onclick="openLightbox(this)" onkeydown="if(event.key==='Enter')openLightbox(this)">
+          <div class="poster-box"></div>
+          <h3></h3>
+          <p></p>
+        </article>
 
-      <!-- Empty Box 3 -->
-      <div class="curriculum-card">
-        <div class="poster-placeholder">
-          [ Insert Event Poster / Image Here ]
-        </div>
-        <h3>Event Title 3</h3>
-        <p>Add your event description and details here...</p>
-      </div>
+        <article class="event-card" role="button" tabindex="0" onclick="openLightbox(this)" onkeydown="if(event.key==='Enter')openLightbox(this)">
+          <div class="poster-box"></div>
+          <h3></h3>
+          <p></p>
+        </article>
 
+        <article class="event-card" role="button" tabindex="0" onclick="openLightbox(this)" onkeydown="if(event.key==='Enter')openLightbox(this)">
+          <div class="poster-box"></div>
+          <h3></h3>
+          <p></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="posterLightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      <h3 id="lightboxTitle" class="lightbox-title"></h3>
+      <p id="lightboxDesc" class="lightbox-desc"></p>
     </div>
   </div>
 
   <footer>
-    <p>&copy; 2026 Beh Yi Chen | Data Engineering E-Portfolio</p>
+    <p>© 2026 Beh Yi Chen <span aria-hidden="true">·</span> <span data-en="Activities & achievements" data-ms="Aktiviti & pencapaian">Activities & achievements</span></p>
   </footer>
 
+  <script>
+    function toggleDrawer() {
+      const drawer = document.getElementById('sideDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+      const menuButton = document.getElementById('menuButton');
+      const isOpen = drawer.classList.toggle('open');
+      overlay.classList.toggle('active', isOpen);
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    function openLightbox(card) {
+      const img = card.querySelector('.poster-box img');
+      const title = card.querySelector('h3').textContent.trim();
+      const desc = card.querySelector('p').textContent.trim();
+      if (!img && !title && !desc) return;
+
+      const lightboxImg = document.getElementById('lightboxImg');
+      if (img) {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || title;
+        lightboxImg.style.display = 'block';
+      } else {
+        lightboxImg.style.display = 'none';
+      }
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      document.getElementById('posterLightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('posterLightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    let currentLang = 'en';
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-en][data-ms]').forEach(element => {
+        element.innerHTML = element.getAttribute(`data-${lang}`);
+      });
+      document.getElementById('langToggleBtn').textContent = lang === 'en' ? '🌐 Bahasa Melayu' : '🌐 English';
+      document.documentElement.lang = lang === 'en' ? 'en' : 'ms';
+      try { localStorage.setItem('portfolio-lang', lang); } catch (error) {}
+    }
+    function toggleLanguage() { applyLanguage(currentLang === 'en' ? 'ms' : 'en'); }
+
+    document.querySelectorAll('.side-drawer a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (document.getElementById('sideDrawer').classList.contains('open')) toggleDrawer();
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        if (document.getElementById('posterLightbox').classList.contains('open')) closeLightbox();
+        if (document.getElementById('sideDrawer').classList.contains('open')) toggleDrawer();
+      }
+    });
+
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('visible', window.scrollY > 360);
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedLang = 'en';
+      try { savedLang = localStorage.getItem('portfolio-lang') || 'en'; } catch (error) {}
+      if (savedLang === 'ms') applyLanguage('ms');
+    });
+  </script>
 </body>
 </html>

@@ -4,16 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beh Yi Chen | Academic Repository</title>
-  
+
   <style>
     :root {
-      --bg-base: #030712;
-      --bg-card: rgba(15, 23, 42, 0.75);
-      --neon-cyan: #06b6d4;
-      --neon-purple: #a855f7;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-glass: rgba(255, 255, 255, 0.1);
+      --bg-base: #f3f1e9;
+      --bg-card: #fffefa;
+      --accent: #71816b;
+      --accent-dark: #53634d;
+      --accent-soft: #e9ede5;
+      --text-main: #292d27;
+      --text-muted: #77796f;
+      --border: #deded3;
+      --shadow: 0 8px 24px rgba(47, 53, 42, 0.07);
     }
 
     html {
@@ -33,19 +35,6 @@
       line-height: 1.6;
       padding: 2.5rem 1.5rem;
       min-height: 100vh;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Ambient Glow Orbs */
-    body::before {
-      content: '';
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: radial-gradient(circle at 20% 30%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
-                  radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.12) 0%, transparent 40%);
-      z-index: -2;
-      pointer-events: none;
     }
 
     .container {
@@ -58,22 +47,19 @@
       align-items: center;
       gap: 0.5rem;
       margin-bottom: 2.5rem;
-      padding: 0.6rem 1.4rem;
-      background: rgba(6, 182, 212, 0.08);
-      color: var(--neon-cyan);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      border-radius: 50px;
+      padding: 0.6rem 1.25rem;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #d5ddcf;
+      border-radius: 7px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
-      transition: all 0.25s ease;
-      backdrop-filter: blur(10px);
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
     .back-btn:hover {
-      background: var(--neon-cyan);
-      color: #030712;
-      box-shadow: 0 0 25px rgba(6, 182, 212, 0.5);
+      background: #dfe7d9;
       transform: translateY(-2px);
     }
 
@@ -83,24 +69,21 @@
     }
 
     h1 {
-      font-size: 3rem;
-      font-weight: 800;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      font-weight: 600;
       letter-spacing: -1px;
       margin-bottom: 0.8rem;
-      background: linear-gradient(135deg, #f8fafc 30%, var(--neon-cyan) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--text-main);
     }
 
     h1 span {
-      background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--accent-dark);
     }
 
     header p {
       color: var(--text-muted);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       max-width: 600px;
       margin: 0 auto;
     }
@@ -108,70 +91,143 @@
     .academic-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.8rem;
+      gap: 1.5rem;
+      align-items: start;
     }
 
     .academic-card {
       background: var(--bg-card);
-      backdrop-filter: blur(20px);
-      padding: 1.8rem;
-      border-radius: 16px;
-      border: 1px solid var(--border-glass);
-      text-align: center;
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .academic-card:hover {
-      border-color: rgba(6, 182, 212, 0.6);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 25px rgba(6, 182, 212, 0.15);
+      border-color: #aab7a1;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(47, 53, 42, 0.10);
+    }
+
+    .card-toggle {
+      width: 100%;
+      min-height: 100%;
+      padding: 1.5rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .card-toggle:focus-visible,
+    .back-btn:focus-visible {
+      outline: 3px solid #9aa98f;
+      outline-offset: 3px;
     }
 
     .card-img-placeholder {
+      display: block;
       width: 100%;
       height: 130px;
       object-fit: cover;
-      background-color: #070b19;
-      border-radius: 10px;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(255,255,255,0.08);
+      background-color: #e8e7df;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
     }
 
     .academic-card h3 {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       color: var(--text-main);
       margin-bottom: 0.5rem;
       text-transform: uppercase;
+      letter-spacing: 0.025em;
       flex-grow: 1;
     }
 
-    .academic-card p {
+    .academic-card .lecturer {
       color: var(--text-muted);
       font-size: 0.9rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.15rem;
     }
 
     .course-code {
-      border: 1px solid rgba(6, 182, 212, 0.4);
-      background: rgba(6, 182, 212, 0.05);
-      padding: 0.4rem 1.5rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      color: var(--neon-cyan);
-      letter-spacing: 1px;
+      display: inline-block;
+      border: 1px solid #cbd5c4;
+      background: var(--accent-soft);
+      padding: 0.35rem 1.2rem;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      letter-spacing: 0.8px;
+    }
+
+    .click-hint {
+      display: block;
+      margin-top: 0.9rem;
+      color: #85877d;
+      font-size: 0.78rem;
+    }
+
+    .click-hint::after {
+      content: '  +';
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .academic-card[open] .click-hint::after {
+      content: '  −';
+    }
+
+    .course-details {
+      border-top: 1px solid var(--border);
+      background: #faf9f4;
+      padding: 1.1rem 1.4rem 1.35rem;
+    }
+
+    .course-details h4 {
+      color: var(--accent-dark);
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .course-details p {
+      color: var(--text-muted);
+      font-size: 0.86rem;
     }
 
     footer {
       text-align: center;
-      padding: 4rem 1rem 2rem 1rem;
+      padding: 3rem 1rem 1.5rem;
       color: var(--text-muted);
-      margin-top: 5rem;
-      border-top: 1px solid var(--border-glass);
-      font-size: 0.9rem;
+      margin-top: 4rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+
+      .back-btn {
+        margin-bottom: 2rem;
+      }
+
+      header {
+        margin-bottom: 2.5rem;
+      }
+
+      .academic-grid {
+        gap: 1rem;
+      }
     }
   </style>
 </head>
@@ -188,54 +244,96 @@
     </header>
 
     <div class="academic-grid">
-      
+
       <!-- Course 1 -->
-      <div class="academic-card">
-        <img src="image/5 (1).png" class="card-img-placeholder" alt="Computer System & Organization">
-        <h3>Computer System & Organization</h3>
-        <p>Dr. Zuriahati Mohd Yunos</p>
-        <div class="course-code">SCSC1013</div>
-      </div>
+      <details class="academic-card">
+        <summary class="card-toggle">
+          <img src="image/5 (1).png" class="card-img-placeholder" alt="Computer System & Organization">
+          <h3>Computer System &amp; Organization</h3>
+          <p class="lecturer">Dr. Zuriahati Mohd Yunos</p>
+          <span class="course-code">SCSC1013</span>
+          <span class="click-hint">Click to view notes area</span>
+        </summary>
+        <div class="course-details">
+          <h4>Lecturer Notes</h4>
+          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+        </div>
+      </details>
 
       <!-- Course 2 -->
-      <div class="academic-card">
-        <img src="image/4 (1).png" class="card-img-placeholder" alt="Fundamental Programming Concepts">
-        <h3>Fundamental Programming Concepts</h3>
-        <p>Dr. Muhammad Luqman Bin Mohd Shafie</p>
-        <div class="course-code">SCSE1013</div>
-      </div>
+      <details class="academic-card">
+        <summary class="card-toggle">
+          <img src="image/4 (1).png" class="card-img-placeholder" alt="Fundamental Programming Concepts">
+          <h3>Fundamental Programming Concepts</h3>
+          <p class="lecturer">Dr. Muhammad Luqman Bin Mohd Shafie</p>
+          <span class="course-code">SCSE1013</span>
+          <span class="click-hint">Click to view notes area</span>
+        </summary>
+        <div class="course-details">
+          <h4>Lecturer Notes</h4>
+          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+        </div>
+      </details>
 
       <!-- Course 3 -->
-      <div class="academic-card">
-        <img src="image/3 (1).png" class="card-img-placeholder" alt="Discrete Structure">
-        <h3>Discrete Structure</h3>
-        <p>AP Dr Roselina Binti Salleh@Sallehuddin</p>
-        <div class="course-code">SCSS1013</div>
-      </div>
+      <details class="academic-card">
+        <summary class="card-toggle">
+          <img src="image/3 (1).png" class="card-img-placeholder" alt="Discrete Structure">
+          <h3>Discrete Structure</h3>
+          <p class="lecturer">AP Dr Roselina Binti Salleh@Sallehuddin</p>
+          <span class="course-code">SCSS1013</span>
+          <span class="click-hint">Click to view notes area</span>
+        </summary>
+        <div class="course-details">
+          <h4>Lecturer Notes</h4>
+          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+        </div>
+      </details>
 
       <!-- Course 4 -->
-      <div class="academic-card">
-        <img src="image/2 (1).png" class="card-img-placeholder" alt="Introduction to Cloud Computing">
-        <h3>Introduction to Cloud Computing</h3>
-        <p>Dr. Seah Choon Sen</p>
-        <div class="course-code">SCST1053</div>
-      </div>
+      <details class="academic-card">
+        <summary class="card-toggle">
+          <img src="image/2 (1).png" class="card-img-placeholder" alt="Introduction to Cloud Computing">
+          <h3>Introduction to Cloud Computing</h3>
+          <p class="lecturer">Dr. Seah Choon Sen</p>
+          <span class="course-code">SCST1053</span>
+          <span class="click-hint">Click to view notes area</span>
+        </summary>
+        <div class="course-details">
+          <h4>Lecturer Notes</h4>
+          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+        </div>
+      </details>
 
       <!-- Course 5 -->
-      <div class="academic-card">
-        <img src="image/1 (1).png" class="card-img-placeholder" alt="Data Engineering Ecosystem">
-        <h3>Data Engineering Ecosystem</h3>
-        <p>Prof. Madya. Ts. Dr. Mohd Shahizan bin Othman</p>
-        <div class="course-code">SCST1133</div>
-      </div>
+      <details class="academic-card">
+        <summary class="card-toggle">
+          <img src="image/1 (1).png" class="card-img-placeholder" alt="Data Engineering Ecosystem">
+          <h3>Data Engineering Ecosystem</h3>
+          <p class="lecturer">Prof. Madya. Ts. Dr. Mohd Shahizan bin Othman</p>
+          <span class="course-code">SCST1133</span>
+          <span class="click-hint">Click to view notes area</span>
+        </summary>
+        <div class="course-details">
+          <h4>Lecturer Notes</h4>
+          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+        </div>
+      </details>
 
       <!-- Course 6 -->
-      <div class="academic-card">
-        <img src="image/WhatsApp Image 2026-11-13 at 17.41.04.jpeg" class="card-img-placeholder" alt="Malaysian Nation-State Aspiration">
-        <h3>Malaysian Nation-State Aspiration</h3>
-        <p>Dr. Yusma Fariza Yasin</p>
-        <div class="course-code">ULRS1122</div>
-      </div>
+      <details class="academic-card">
+        <summary class="card-toggle">
+          <img src="image/WhatsApp Image 2026-11-13 at 17.41.04.jpeg" class="card-img-placeholder" alt="Malaysian Nation-State Aspiration">
+          <h3>Malaysian Nation-State Aspiration</h3>
+          <p class="lecturer">Dr. Yusma Fariza Yasin</p>
+          <span class="course-code">ULRS1122</span>
+          <span class="click-hint">Click to view notes area</span>
+        </summary>
+        <div class="course-details">
+          <h4>Lecturer Notes</h4>
+          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+        </div>
+      </details>
 
     </div>
   </div>
