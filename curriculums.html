@@ -209,6 +209,20 @@
       display: block;
       transition: transform .3s ease;
     }
+    .poster-box.banner-poster {
+      aspect-ratio: 16 / 9;
+      background: #090517;
+      border-style: solid;
+      border-color: #30214d;
+    }
+    .poster-box.banner-poster img { object-fit: contain; }
+    .poster-box.youth-poster {
+      aspect-ratio: 2 / 3;
+      background: #dce8e4;
+      border-style: solid;
+      border-color: #c9d8d2;
+    }
+    .poster-box.youth-poster img { object-fit: contain; }
     .event-card:hover .poster-box img { transform: scale(1.03); }
 
     .event-card h3 {
@@ -377,26 +391,38 @@
           <div class="section-kicker" data-en="01 / Gallery & notes" data-ms="01 / Galeri & catatan">01 / Gallery & notes</div>
           <h2 data-en="Events joined" data-ms="Acara disertai">Events joined</h2>
         </div>
-        <p class="section-side-note" data-en="Add <img src='image/...'> inside each poster box." data-ms="Masukkan <img src='image/...'> di dalam setiap kotak poster.">Add &lt;img src='image/...'&gt; inside each poster box.</p>
+        <p class="section-side-note" data-en="A few events and activities I've taken part in." data-ms="Beberapa acara dan aktiviti yang pernah saya sertai.">A few events and activities I've taken part in.</p>
       </div>
 
       <div class="grid-container">
-        <article class="event-card" role="button" tabindex="0" onclick="openLightbox(this)" onkeydown="if(event.key==='Enter')openLightbox(this)">
-          <div class="poster-box"></div>
-          <h3></h3>
-          <p></p>
+        <!-- Event 1: AWS Community Day AI/ML Edition 2026 -->
+        <article class="event-card" role="button" tabindex="0"
+          aria-label="View AWS Community Day AI/ML Edition 2026 poster and event details"
+          onclick="openLightbox(this)"
+          onkeydown="if(event.key==='Enter' || event.key===' '){event.preventDefault();openLightbox(this)}">
+          <div class="poster-box banner-poster">
+            <img src="image/aws-community-day-aiml-2026.webp"
+              alt="AWS Community Day AI/ML Edition 2026 event banner">
+          </div>
+          <h3 data-en="AWS Community Day: AI/ML Edition 2026"
+            data-ms="AWS Community Day: Edisi AI/ML 2026">AWS Community Day: AI/ML Edition 2026</h3>
+          <p data-en="Participated as a SCST1053 student at Sunway University on 14 November 2026, from 9:00 AM to 5:00 PM."
+            data-ms="Menyertai acara ini sebagai pelajar SCST1053 di Sunway University pada 14 November 2026, dari 9:00 pagi hingga 5:00 petang.">Participated as a SCST1053 student at Sunway University on 14 November 2026, from 9:00 AM to 5:00 PM.</p>
         </article>
 
-        <article class="event-card" role="button" tabindex="0" onclick="openLightbox(this)" onkeydown="if(event.key==='Enter')openLightbox(this)">
-          <div class="poster-box"></div>
-          <h3></h3>
-          <p></p>
-        </article>
-
-        <article class="event-card" role="button" tabindex="0" onclick="openLightbox(this)" onkeydown="if(event.key==='Enter')openLightbox(this)">
-          <div class="poster-box"></div>
-          <h3></h3>
-          <p></p>
+        <!-- Event 2: Johor Youth Forum 2026 -->
+        <article class="event-card" role="button" tabindex="0"
+          aria-label="View Johor Youth Forum 2026 poster and event details"
+          onclick="openLightbox(this)"
+          onkeydown="if(event.key==='Enter' || event.key===' '){event.preventDefault();openLightbox(this)}">
+          <div class="poster-box youth-poster">
+            <img src="image/johor-youth-forum-2026.webp"
+              alt="Johor Youth Forum 2026 poster for 12 to 13 December 2026">
+          </div>
+          <h3 data-en="Johor Youth Forum 2026"
+            data-ms="Forum Belia Johor 2026">Johor Youth Forum 2026</h3>
+          <p data-en="A two-day youth forum held on 12–13 December 2026, focused on sharing ideas, building connections and encouraging action."
+            data-ms="Forum belia selama dua hari pada 12–13 Disember 2026, dengan tumpuan kepada perkongsian idea, membina hubungan dan menggalakkan tindakan.">A two-day youth forum held on 12–13 December 2026, focused on sharing ideas, building connections and encouraging action.</p>
         </article>
       </div>
     </section>
