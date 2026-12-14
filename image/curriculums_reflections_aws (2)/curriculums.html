@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1efe8">
+  <title>Beh Yi Chen | Activities & Achievements</title>
+  <style>
+    :root {
+      --paper: #f1efe8;
+      --paper-light: #faf8f2;
+      --paper-deep: #e7e3d8;
+      --ink: #282c27;
+      --muted: #686c62;
+      --sage: #65715a;
+      --sage-dark: #46523f;
+      --sage-wash: #e2e7dc;
+      --rust: #b86c4e;
+      --line: #d9d5c9;
+      --shadow: 0 18px 45px rgba(48, 52, 42, 0.08);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.7;
+    }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button { font: inherit; }
+    ::selection { background: #cbd4c2; color: var(--ink); }
+
+    /* Menu & Drawer */
+    .menu-icon-btn {
+      position: fixed;
+      z-index: 1003;
+      top: 18px;
+      left: 18px;
+      width: 46px;
+      height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid rgba(70, 82, 63, 0.22);
+      border-radius: 50%;
+      background: rgba(250, 248, 242, 0.94);
+      box-shadow: 0 5px 18px rgba(40, 44, 39, 0.08);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .menu-icon-btn:hover { transform: translateY(-2px); background: white; }
+    .menu-icon-btn span { width: 17px; height: 1.5px; background: var(--sage-dark); border-radius: 2px; }
+
+    .side-drawer {
+      position: fixed;
+      z-index: 1005;
+      inset: 0 auto 0 0;
+      width: min(330px, 86vw);
+      padding: 76px 28px 30px;
+      overflow-y: auto;
+      background: var(--paper-light);
+      border-right: 1px solid var(--line);
+      box-shadow: 18px 0 45px rgba(40, 44, 39, 0.12);
+      transform: translateX(-105%);
+      transition: transform .32s ease;
+    }
+    .side-drawer.open { transform: translateX(0); }
+    .drawer-header {
+      margin: 1.5rem 0 .8rem;
+      padding-bottom: .55rem;
+      color: var(--sage-dark);
+      border-bottom: 1px solid var(--line);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .drawer-links { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+    .drawer-links a {
+      display: block;
+      padding: .65rem .8rem;
+      color: var(--ink);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .2s ease, color .2s ease;
+    }
+    .drawer-links a:hover, .drawer-links a.active-page { background: var(--sage-wash); color: var(--sage-dark); font-weight: 600; }
+    .drawer-overlay {
+      position: fixed;
+      z-index: 1004;
+      inset: 0;
+      visibility: hidden;
+      opacity: 0;
+      background: rgba(32, 35, 30, .35);
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .drawer-overlay.active { visibility: visible; opacity: 1; }
+
+    /* Header */
+    .page-header {
+      position: relative;
+      overflow: hidden;
+      padding: 112px 7vw 64px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(184, 108, 78, .10), transparent 28%),
+        radial-gradient(circle at 12% 90%, rgba(101, 113, 90, .11), transparent 30%),
+        var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { width: min(1040px, 100%); margin: 0 auto; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      color: var(--sage-dark);
+      font-size: .84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s ease;
+    }
+    .back-link:hover { border-bottom-color: var(--sage-dark); }
+    .eyebrow, .section-kicker {
+      color: var(--sage-dark);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .eyebrow::before { width: 26px; height: 1px; background: var(--rust); content: ""; }
+    .page-header h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      font-weight: 400;
+      letter-spacing: -.05em;
+      line-height: 1.02;
+    }
+    .page-header h1 em { color: var(--sage); font-style: italic; }
+    .page-intro { max-width: 580px; margin: 20px 0 0; color: var(--muted); font-size: 1.04rem; }
+
+    /* Main Content & Clickable Poster Cards */
+    main { width: min(1040px, calc(100% - 48px)); margin: 0 auto; }
+    section.content-section { padding: 72px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-heading h2 {
+      margin: 8px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+    }
+    .section-side-note { max-width: 270px; margin: 0 0 4px; color: var(--muted); font-size: .88rem; }
+
+    .grid-container { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .event-card {
+      position: relative;
+      padding: 18px 18px 22px;
+      background: rgba(250, 248, 242, .85);
+      border: 1px solid var(--line);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .event-card:hover {
+      transform: translateY(-4px);
+      border-color: #b9c2b0;
+      background: var(--paper-light);
+      box-shadow: var(--shadow);
+    }
+    .event-card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--rust);
+      content: "";
+      transition: height .22s ease;
+    }
+    .event-card:hover::before { height: 100%; }
+
+    .poster-box {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--paper-deep);
+      border: 1px dashed #b9b4a6;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .poster-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .3s ease;
+    }
+    .poster-box.banner-poster {
+      aspect-ratio: 16 / 9;
+      background: #090517;
+      border-style: solid;
+      border-color: #30214d;
+    }
+    .poster-box.banner-poster img { object-fit: contain; }
+    .poster-box.youth-poster {
+      aspect-ratio: 2 / 3;
+      background: #dce8e4;
+      border-style: solid;
+      border-color: #c9d8d2;
+    }
+    .poster-box.youth-poster img { object-fit: contain; }
+    .event-card:hover .poster-box img { transform: scale(1.03); }
+
+    .event-card h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 400;
+      line-height: 1.25;
+      min-height: 1.6rem;
+    }
+    .event-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+      min-height: 3.2rem;
+    }
+
+    .poster-open-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    .poster-open-button:focus-visible,
+    .reflection-trigger:focus-visible,
+    .reflection-close:focus-visible {
+      outline: 3px solid var(--rust);
+      outline-offset: 3px;
+    }
+    .event-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 16px;
+      padding-top: 13px;
+      border-top: 1px solid var(--line);
+    }
+    .reflection-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid #cbd4c3;
+      border-radius: 999px;
+      background: var(--sage-wash);
+      color: var(--sage-dark);
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .reflection-trigger:hover {
+      background: #d8e1d1;
+      transform: translateY(-1px);
+    }
+    .reflection-trigger svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Reflection panel */
+    .reflection-modal {
+      position: fixed;
+      z-index: 1020;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(32, 35, 30, .72);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .reflection-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .reflection-panel {
+      position: relative;
+      width: min(760px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: clamp(22px, 4vw, 36px);
+      background: var(--paper-light);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+    }
+    .reflection-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 36px;
+      height: 36px;
+      margin: -8px -8px 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .reflection-kicker {
+      margin: 4px 0 8px;
+      color: var(--rust);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .reflection-panel h2 {
+      clear: none;
+      margin: 0 0 20px;
+      color: var(--sage-dark);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1.08;
+    }
+    .reflection-copy p {
+      margin: 0 0 15px;
+      color: var(--text-main);
+      font-size: .96rem;
+      line-height: 1.8;
+    }
+    .reflection-copy h3 {
+      margin: 24px 0 9px;
+      color: var(--rust);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.35rem;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .reflection-gallery-title {
+      margin: 28px 0 12px;
+      color: var(--sage-dark);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+    }
+    .reflection-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .reflection-gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--paper-deep);
+    }
+    .reflection-empty {
+      min-height: 120px;
+      border-top: 1px solid var(--line);
+      margin-top: 12px;
+    }
+    .reflection-panel [hidden] { display: none !important; }
+
+    /* Poster Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      z-index: 1010;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(32, 35, 30, 0.72);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox-panel {
+      position: relative;
+      width: min(520px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      background: var(--paper-light);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: var(--sage-dark); color: white; }
+    .lightbox-img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      background: var(--paper-deep);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .lightbox-title { margin: 0 0 8px; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; }
+    .lightbox-desc { margin: 0; color: var(--muted); font-size: .94rem; }
+
+    footer { padding: 34px 22px; color: #e9e9de; background: var(--sage-dark); text-align: center; }
+    footer p { margin: 0; font-size: .8rem; letter-spacing: .02em; }
+
+    /* Floating Controls */
+    .lang-floating-btn {
+      position: fixed;
+      z-index: 999;
+      bottom: 20px;
+      left: 20px;
+      padding: 10px 15px;
+      color: var(--sage-dark);
+      background: rgba(250, 248, 242, .96);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      box-shadow: 0 5px 18px rgba(40, 44, 39, .1);
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .lang-floating-btn:hover { transform: translateY(-3px); background: white; }
+    .back-to-top {
+      position: fixed;
+      z-index: 999;
+      right: 20px;
+      bottom: 20px;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      color: var(--paper-light);
+      background: var(--sage-dark);
+      border-radius: 50%;
+      font-size: 1.15rem;
+      text-decoration: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+    }
+    .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-to-top:hover { background: var(--rust); }
+
+    @media (max-width: 850px) {
+      .grid-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      .reflection-modal { padding: 0; }
+      .reflection-panel { width: 100%; max-height: 100dvh; min-height: 100dvh; padding: 22px 18px; }
+      .reflection-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+
+      .page-header { padding: 92px 24px 48px; }
+      main { width: min(100% - 38px, 540px); }
+      section.content-section { padding: 56px 0; }
+      .section-heading { display: block; }
+      .section-side-note { margin-top: 10px; }
+      .grid-container { grid-template-columns: 1fr; }
+      .lang-floating-btn { bottom: 14px; left: 13px; }
+      .back-to-top { right: 14px; bottom: 14px; }
+      body { padding-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-icon-btn" onclick="toggleDrawer()" aria-label="Open navigation menu" aria-controls="sideDrawer" aria-expanded="false" id="menuButton">
+    <span></span><span></span><span></span>
+  </button>
+
+  <aside id="sideDrawer" class="side-drawer" aria-label="Extra navigation">
+    <div class="drawer-header" data-en="More pages" data-ms="Laman lain">More pages</div>
+    <ul class="drawer-links">
+      <li><a href="index.html" data-en="Home" data-ms="Utama">Home</a></li>
+      <li><a href="academics.html" data-en="Academic portfolio" data-ms="Portfolio akademik">Academic portfolio</a></li>
+      <li><a href="projects.html" data-en="Projects" data-ms="Projek">Projects</a></li>
+      <li><a href="curriculums.html" class="active-page" data-en="Activities & achievements" data-ms="Aktiviti & pencapaian">Activities & achievements</a></li>
+    </ul>
+    <div class="drawer-header" data-en="Find me online" data-ms="Hubungi saya">Find me online</div>
+    <ul class="drawer-links">
+      <li><a href="https://github.com/Chenbeh1219" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      <li><a href="https://www.linkedin.com/in/beh-yi-chen-098758243/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+      <li><a href="mailto:behyichen1219@gmail.com">Email ↗</a></li>
+    </ul>
+  </aside>
+  <div id="drawerOverlay" class="drawer-overlay" onclick="toggleDrawer()"></div>
+
+  <button id="langToggleBtn" class="lang-floating-btn" onclick="toggleLanguage()" type="button">🌐 Bahasa Melayu</button>
+  <a href="#top" id="backToTopBtn" class="back-to-top" title="Back to top" aria-label="Back to top">↑</a>
+
+  <header id="top" class="page-header">
+    <div class="header-inner">
+      <a href="index.html" class="back-link" data-en="← Back to home" data-ms="← Kembali ke utama">← Back to home</a>
+      <div class="eyebrow" data-en="CO-CURRICULAR & EVENTS" data-ms="KOKURIKULUM & ACARA">CO-CURRICULAR & EVENTS</div>
+      <h1 data-en="Activities & <em>achievements.</em>" data-ms="Aktiviti & <em>pencapaian.</em>">Activities & <em>achievements.</em></h1>
+      <p class="page-intro" data-en="Click any poster card to view it larger." data-ms="Klik mana-mana kad poster untuk paparan lebih besar.">Click any poster card to view it larger.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker" data-en="01 / Gallery & notes" data-ms="01 / Galeri & catatan">01 / Gallery & notes</div>
+          <h2 data-en="Events joined" data-ms="Acara disertai">Events joined</h2>
+        </div>
+        <p class="section-side-note" data-en="A few events and activities I've taken part in." data-ms="Beberapa acara dan aktiviti yang pernah saya sertai.">A few events and activities I've taken part in.</p>
+      </div>
+
+      <div class="grid-container">
+        <!-- Event 1: AWS Community Day AI/ML Edition 2026 -->
+        <article class="event-card" id="aws-event">
+          <button class="poster-open-button" type="button"
+            aria-label="Open AWS Community Day AI/ML Edition 2026 poster"
+            onclick="openLightbox(this.closest('.event-card'))">
+            <div class="poster-box banner-poster">
+              <img src="image/aws-community-day-aiml-2026.webp"
+                alt="AWS Community Day AI/ML Edition 2026 event banner">
+            </div>
+          </button>
+          <h3 data-en="AWS Community Day: AI/ML Edition 2026"
+            data-ms="AWS Community Day: Edisi AI/ML 2026">AWS Community Day: AI/ML Edition 2026</h3>
+          <p data-en="Joined as a first-year Data Engineering student at Sunway University on 14 November 2026. The sessions explored practical AI/ML topics, including agent safety, model evaluation and reliable data pipelines."
+            data-ms="Menyertai acara ini sebagai pelajar tahun pertama Kejuruteraan Data di Sunway University pada 14 November 2026. Sesi-sesi membincangkan topik AI/ML praktikal, termasuk keselamatan ejen AI, penilaian model dan saluran paip data yang boleh dipercayai.">Joined as a first-year Data Engineering student at Sunway University on 14 November 2026. The sessions explored practical AI/ML topics, including agent safety, model evaluation and reliable data pipelines.</p>
+          <div class="event-actions">
+            <button class="reflection-trigger" type="button" onclick="openReflection('aws')"
+              aria-label="Read my AWS Community Day reflection">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4.75A2.75 2.75 0 0 1 7.75 2H20v16H7.75A2.75 2.75 0 0 0 5 20.75zM5 4.75v16A2.25 2.25 0 0 1 7.25 18.5H20M9 6h7M9 9.5h7"/>
+              </svg>
+              <span data-en="My reflection" data-ms="Refleksi saya">My reflection</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Event 2: Johor Youth Forum 2026 -->
+        <article class="event-card" id="jyf-event">
+          <button class="poster-open-button" type="button"
+            aria-label="Open Johor Youth Forum 2026 poster"
+            onclick="openLightbox(this.closest('.event-card'))">
+            <div class="poster-box youth-poster">
+              <img src="image/johor-youth-forum-2026.webp"
+                alt="Johor Youth Forum 2026 poster for 12 to 13 December 2026">
+            </div>
+          </button>
+          <h3 data-en="Johor Youth Forum 2026"
+            data-ms="Forum Belia Johor 2026">Johor Youth Forum 2026</h3>
+          <p data-en="A two-day youth forum held on 12–13 December 2026, focused on sharing ideas, building connections and encouraging action."
+            data-ms="Forum belia selama dua hari pada 12–13 Disember 2026, dengan tumpuan kepada perkongsian idea, membina hubungan dan menggalakkan tindakan.">A two-day youth forum held on 12–13 December 2026, focused on sharing ideas, building connections and encouraging action.</p>
+          <div class="event-actions">
+            <button class="reflection-trigger" type="button" onclick="openReflection('jyf')"
+              aria-label="Open Johor Youth Forum reflection panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 4.75A2.75 2.75 0 0 1 7.75 2H20v16H7.75A2.75 2.75 0 0 0 5 20.75zM5 4.75v16A2.25 2.25 0 0 1 7.25 18.5H20M9 6h7M9 9.5h7"/>
+              </svg>
+              <span data-en="My reflection" data-ms="Refleksi saya">My reflection</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reflection Modal -->
+  <div id="reflectionModal" class="reflection-modal" aria-hidden="true"
+    onclick="if(event.target===this)closeReflection()">
+    <section class="reflection-panel" role="dialog" aria-modal="true" aria-labelledby="reflectionModalTitle">
+      <button class="reflection-close" type="button" onclick="closeReflection()" aria-label="Close reflection">×</button>
+      <div class="reflection-kicker" data-en="A few thoughts after the event" data-ms="Catatan selepas acara">A few thoughts after the event</div>
+      <h2 id="reflectionModalTitle" data-en="My reflection" data-ms="Refleksi saya">My reflection</h2>
+
+      <div id="awsReflectionContent" class="reflection-copy">
+        <p data-en="As a first-year Data Engineering student, I found it useful to hear how AI and machine learning are handled in real working environments. Some of the terminology was new to me, but the sessions helped me connect classroom topics with the challenges that engineering teams deal with in practice."
+          data-ms="Sebagai pelajar tahun pertama Kejuruteraan Data, saya berasa berbaloi dapat mendengar bagaimana AI dan pembelajaran mesin digunakan dalam persekitaran kerja sebenar. Ada istilah yang masih baharu bagi saya, tetapi sesi tersebut membantu saya menghubungkan topik dalam kelas dengan cabaran yang dihadapi oleh pasukan kejuruteraan.">As a first-year Data Engineering student, I found it useful to hear how AI and machine learning are handled in real working environments. Some of the terminology was new to me, but the sessions helped me connect classroom topics with the challenges that engineering teams deal with in practice.</p>
+        <h3 data-en="What stood out to me" data-ms="Perkara yang menarik perhatian saya">What stood out to me</h3>
+        <p data-en="One takeaway was that AI agents need clear boundaries and human oversight, especially when they are involved in investigating production incidents. Another was that AI-generated answers still need to be checked against reliable information; producing an answer quickly is not the same as producing a trustworthy one."
+          data-ms="Satu perkara yang saya pelajari ialah ejen AI memerlukan batasan yang jelas dan pemantauan manusia, terutamanya apabila digunakan untuk menyiasat insiden sistem. Saya juga memahami bahawa jawapan yang dijana oleh AI masih perlu disemak dengan maklumat yang boleh dipercayai; menghasilkan jawapan dengan cepat tidak semestinya bermaksud jawapan itu tepat.">One takeaway was that AI agents need clear boundaries and human oversight, especially when they are involved in investigating production incidents. Another was that AI-generated answers still need to be checked against reliable information; producing an answer quickly is not the same as producing a trustworthy one.</p>
+        <p data-en="The topic that connected most closely with my course was data quality. Changes in real-world data or problems in a data pipeline can affect how well an AI model performs. It reminded me that reliable AI depends on reliable data and the systems that manage it."
+          data-ms="Topik yang paling berkait dengan pengajian saya ialah kualiti data. Perubahan pada data sebenar atau masalah dalam saluran paip data boleh mempengaruhi prestasi model AI. Hal ini mengingatkan saya bahawa AI yang boleh dipercayai bergantung pada data yang berkualiti serta sistem yang menguruskannya.">The topic that connected most closely with my course was data quality. Changes in real-world data or problems in a data pipeline can affect how well an AI model performs. It reminded me that reliable AI depends on reliable data and the systems that manage it.</p>
+        <p data-en="I left with a clearer picture of the work behind real-world AI systems and several topics I want to understand better as I continue my studies."
+          data-ms="Saya pulang dengan gambaran yang lebih jelas tentang kerja di sebalik sistem AI sebenar dan beberapa topik yang ingin saya fahami dengan lebih mendalam sepanjang pengajian.">I left with a clearer picture of the work behind real-world AI systems and several topics I want to understand better as I continue my studies.</p>
+
+        <h3 class="reflection-gallery-title" data-en="A few moments from the event" data-ms="Beberapa detik daripada acara">A few moments from the event</h3>
+        <div class="reflection-gallery">
+          <img src="image/aws-session-01.webp" alt="Photo from an AWS Community Day presentation session">
+          <img src="image/aws-session-02.webp" alt="Photo of a presentation at AWS Community Day">
+          <img src="image/aws-session-data-drift.webp" alt="Presentation slide discussing data drift at AWS Community Day">
+          <img src="image/aws-session-04.webp" alt="Technical presentation screen at AWS Community Day">
+        </div>
+      </div>
+
+      <div id="jyfReflectionContent" class="reflection-empty" hidden aria-label="Johor Youth Forum reflection not added yet"></div>
+    </section>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="posterLightbox" class="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      <h3 id="lightboxTitle" class="lightbox-title"></h3>
+      <p id="lightboxDesc" class="lightbox-desc"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Beh Yi Chen <span aria-hidden="true">·</span> <span data-en="Activities & achievements" data-ms="Aktiviti & pencapaian">Activities & achievements</span></p>
+  </footer>
+
+  <script>
+    function toggleDrawer() {
+      const drawer = document.getElementById('sideDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+      const menuButton = document.getElementById('menuButton');
+      const isOpen = drawer.classList.toggle('open');
+      overlay.classList.toggle('active', isOpen);
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    function openLightbox(card) {
+      const img = card.querySelector('.poster-box img');
+      const title = card.querySelector('h3').textContent.trim();
+      const desc = card.querySelector('p').textContent.trim();
+      if (!img && !title && !desc) return;
+
+      const lightboxImg = document.getElementById('lightboxImg');
+      if (img) {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || title;
+        lightboxImg.style.display = 'block';
+      } else {
+        lightboxImg.style.display = 'none';
+      }
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      document.getElementById('posterLightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('posterLightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function openReflection(eventKey) {
+      const modal = document.getElementById('reflectionModal');
+      document.getElementById('awsReflectionContent').hidden = eventKey !== 'aws';
+      document.getElementById('jyfReflectionContent').hidden = eventKey !== 'jyf';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeReflection() {
+      const modal = document.getElementById('reflectionModal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    let currentLang = 'en';
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-en][data-ms]').forEach(element => {
+        element.innerHTML = element.getAttribute(`data-${lang}`);
+      });
+      document.getElementById('langToggleBtn').textContent = lang === 'en' ? '🌐 Bahasa Melayu' : '🌐 English';
+      document.documentElement.lang = lang === 'en' ? 'en' : 'ms';
+      try { localStorage.setItem('portfolio-lang', lang); } catch (error) {}
+    }
+    function toggleLanguage() { applyLanguage(currentLang === 'en' ? 'ms' : 'en'); }
+
+    document.querySelectorAll('.side-drawer a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (document.getElementById('sideDrawer').classList.contains('open')) toggleDrawer();
+      });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        if (document.getElementById('posterLightbox').classList.contains('open')) closeLightbox();
+        if (document.getElementById('reflectionModal').classList.contains('open')) closeReflection();
+        if (document.getElementById('sideDrawer').classList.contains('open')) toggleDrawer();
+      }
+    });
+
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', () => {
+      backToTopBtn.classList.toggle('visible', window.scrollY > 360);
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      let savedLang = 'en';
+      try { savedLang = localStorage.getItem('portfolio-lang') || 'en'; } catch (error) {}
+      if (savedLang === 'ms') applyLanguage('ms');
+    });
+  </script>
+</body>
+</html>

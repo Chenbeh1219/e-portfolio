@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f1e9">
   <title>Beh Yi Chen | Academic Repository</title>
 
   <style>
@@ -18,9 +19,7 @@
       --shadow: 0 8px 24px rgba(47, 53, 42, 0.07);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     * {
       margin: 0;
@@ -37,10 +36,7 @@
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1000px; margin: 0 auto; }
 
     .back-btn {
       display: inline-flex;
@@ -63,6 +59,11 @@
       transform: translateY(-2px);
     }
 
+    .back-btn:focus-visible {
+      outline: 3px solid #9aa98f;
+      outline-offset: 3px;
+    }
+
     header {
       text-align: center;
       margin-bottom: 3.5rem;
@@ -77,9 +78,7 @@
       color: var(--text-main);
     }
 
-    h1 span {
-      color: var(--accent-dark);
-    }
+    h1 span { color: var(--accent-dark); }
 
     header p {
       color: var(--text-muted);
@@ -88,14 +87,45 @@
       margin: 0 auto;
     }
 
+    .semester-section { margin-bottom: 3.5rem; }
+
+    .semester-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .semester-heading h2 {
+      color: var(--text-main);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      font-weight: 600;
+    }
+
+    .semester-label {
+      display: inline-block;
+      padding: 0.28rem 0.7rem;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
     .academic-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
-      align-items: start;
+      align-items: stretch;
     }
 
     .academic-card {
+      min-width: 0;
       background: var(--bg-card);
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -110,28 +140,16 @@
       box-shadow: 0 12px 28px rgba(47, 53, 42, 0.10);
     }
 
-    .card-toggle {
-      width: 100%;
+    .card-content {
       min-height: 100%;
       padding: 1.5rem;
-      border: 0;
-      background: transparent;
-      color: inherit;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      cursor: pointer;
-      font: inherit;
     }
 
-    .card-toggle:focus-visible,
-    .back-btn:focus-visible {
-      outline: 3px solid #9aa98f;
-      outline-offset: 3px;
-    }
-
-    .card-img-placeholder {
+    .card-img {
       display: block;
       width: 100%;
       height: 130px;
@@ -151,7 +169,7 @@
       flex-grow: 1;
     }
 
-    .academic-card .lecturer {
+    .lecturer {
       color: var(--text-muted);
       font-size: 0.9rem;
       margin-bottom: 1.15rem;
@@ -169,38 +187,217 @@
       letter-spacing: 0.8px;
     }
 
-    .click-hint {
-      display: block;
-      margin-top: 0.9rem;
-      color: #85877d;
+    /* Small subject icon that opens the course reflection */
+    .summary-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 1.1rem;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid #d5ddcf;
+      border-radius: 999px;
+      background: #f5f6f0;
+      color: var(--accent-dark);
       font-size: 0.78rem;
-    }
-
-    .click-hint::after {
-      content: '  +';
-      color: var(--accent-dark);
       font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .academic-card[open] .click-hint::after {
-      content: '  −';
+    .summary-trigger:hover {
+      background: var(--accent-soft);
+      border-color: #aab7a1;
+      transform: translateY(-2px);
     }
 
-    .course-details {
-      border-top: 1px solid var(--border);
-      background: #faf9f4;
-      padding: 1.1rem 1.4rem 1.35rem;
+    .summary-trigger:focus-visible,
+    .summary-close:focus-visible {
+      outline: 3px solid #9aa98f;
+      outline-offset: 3px;
     }
 
-    .course-details h4 {
-      color: var(--accent-dark);
-      font-size: 0.92rem;
-      margin-bottom: 0.35rem;
+    .summary-trigger svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .course-details p {
+    /* Course summary dialog: editorial split layout with a compact side rail */
+    .summary-dialog {
+      width: min(760px, calc(100vw - 30px));
+      max-width: none;
+      max-height: min(760px, calc(100vh - 30px));
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: 0 28px 90px rgba(32, 39, 29, 0.25);
+    }
+
+    .summary-dialog::backdrop {
+      background: rgba(35, 40, 32, 0.62);
+      backdrop-filter: blur(5px);
+    }
+
+    .summary-layout {
+      display: grid;
+      grid-template-columns: 145px minmax(0, 1fr);
+      min-height: 430px;
+      max-height: min(760px, calc(100vh - 30px));
+    }
+
+    .summary-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.5rem 1.2rem;
+      background: var(--topic-accent, var(--accent-dark));
+      color: #fffefa;
+    }
+
+    .summary-number {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 3.4rem;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .summary-rail-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .summary-rail-code {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      overflow-wrap: anywhere;
+    }
+
+    .summary-main {
+      min-width: 0;
+      padding: clamp(1.35rem, 4vw, 2.4rem);
+      overflow-y: auto;
+    }
+
+    .summary-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .summary-kicker {
+      color: var(--topic-accent, var(--accent-dark));
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .summary-close {
+      display: inline-grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: #f7f6f0;
+      color: var(--text-main);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .summary-close:hover {
+      background: var(--accent-soft);
+      transform: rotate(90deg);
+    }
+
+    .summary-title {
+      margin: 0 0 0.55rem;
+      color: var(--text-main);
+      font-size: clamp(1.8rem, 4vw, 2.65rem);
+      line-height: 1.05;
+      overflow-wrap: break-word;
+    }
+
+    /* Three restrained font families, with a different treatment for every subject */
+    .summary-title.type-one { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; letter-spacing: -0.055em; }
+    .summary-title.type-two { font-family: 'Arial Black', Arial, sans-serif; font-weight: 900; letter-spacing: -0.065em; }
+    .summary-title.type-three { font-family: 'Courier New', monospace; font-weight: 700; letter-spacing: -0.075em; }
+    .summary-title.type-four { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 500; letter-spacing: -0.045em; }
+    .summary-title.type-five { font-family: Arial, sans-serif; font-weight: 800; letter-spacing: 0.025em; text-transform: uppercase; }
+    .summary-title.type-six { font-family: 'Trebuchet MS', Arial, sans-serif; font-weight: 700; letter-spacing: -0.04em; }
+
+    .summary-subtitle {
+      margin: 0 0 1.4rem;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
+    }
+
+    .summary-divider {
+      width: 58px;
+      height: 3px;
+      margin: 1.25rem 0;
+      border: 0;
+      background: var(--topic-accent, var(--accent-dark));
+    }
+
+    .summary-copy {
+      max-width: 58ch;
+      color: #555a51;
+      font-size: 0.98rem;
+      line-height: 1.85;
+    }
+
+    .takeaway-box {
+      margin-top: 1.7rem;
+      padding: 1rem 1.1rem;
+      border-left: 3px solid var(--topic-accent, var(--accent-dark));
+      background: #f4f5ef;
+    }
+
+    .takeaway-label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--topic-accent, var(--accent-dark));
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .takeaway-text {
+      color: var(--text-main);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    /* Empty semester-two placeholders */
+    .empty-card {
+      min-height: 205px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 254, 250, 0.72);
+      box-shadow: var(--shadow);
     }
 
     footer {
@@ -213,134 +410,266 @@
     }
 
     @media (max-width: 600px) {
-      body {
-        padding: 1.5rem 1rem;
-      }
-
-      .back-btn {
-        margin-bottom: 2rem;
-      }
-
-      header {
-        margin-bottom: 2.5rem;
-      }
-
-      .academic-grid {
-        gap: 1rem;
-      }
+      body { padding: 1.5rem 1rem; }
+      .back-btn { margin-bottom: 2rem; }
+      header { margin-bottom: 2.5rem; }
+      .academic-grid { gap: 1rem; }
+      .semester-heading { align-items: flex-start; flex-direction: column; gap: 0.45rem; }
+      .empty-card { min-height: 150px; }
+      .summary-layout { grid-template-columns: 1fr; min-height: 0; }
+      .summary-rail { flex-direction: row; align-items: center; min-height: 62px; padding: 0.7rem 1rem; }
+      .summary-number { font-size: 1.7rem; }
+      .summary-rail-label { writing-mode: initial; transform: none; }
+      .summary-rail-code { text-align: right; }
+      .summary-main { max-height: calc(100dvh - 110px); }
     }
   </style>
 </head>
 <body>
-
   <div class="container">
     <a href="index.html" class="back-btn">
-      <span>←</span> Back to Portfolio
+      <span aria-hidden="true">←</span> Back to Portfolio
     </a>
 
     <header>
       <h1>Academic <span>Repository</span></h1>
-      <p>Year 1 Semester 1 coursework records, modules, and professor details at UTM Skudai.</p>
+      <p>My coursework and subjects at Universiti Teknologi Malaysia.</p>
     </header>
 
-    <div class="academic-grid">
-
-      <!-- Course 1 -->
-      <details class="academic-card">
-        <summary class="card-toggle">
-          <img src="image/5 (1).png" class="card-img-placeholder" alt="Computer System & Organization">
-          <h3>Computer System &amp; Organization</h3>
-          <p class="lecturer">Dr. Zuriahati Mohd Yunos</p>
-          <span class="course-code">SCSC1013</span>
-          <span class="click-hint">Click to view notes area</span>
-        </summary>
-        <div class="course-details">
-          <h4>Lecturer Notes</h4>
-          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+    <main>
+      <section class="semester-section" aria-labelledby="semester-one-heading">
+        <div class="semester-heading">
+          <h2 id="semester-one-heading">Year 1 · Semester 1</h2>
+          <span class="semester-label">6 courses</span>
         </div>
-      </details>
 
-      <!-- Course 2 -->
-      <details class="academic-card">
-        <summary class="card-toggle">
-          <img src="image/4 (1).png" class="card-img-placeholder" alt="Fundamental Programming Concepts">
-          <h3>Fundamental Programming Concepts</h3>
-          <p class="lecturer">Dr. Muhammad Luqman Bin Mohd Shafie</p>
-          <span class="course-code">SCSE1013</span>
-          <span class="click-hint">Click to view notes area</span>
-        </summary>
-        <div class="course-details">
-          <h4>Lecturer Notes</h4>
-          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+        <div class="academic-grid">
+          <article class="academic-card">
+            <div class="card-content">
+              <img src="image/5 (1).png" class="card-img" alt="Computer System and Organization">
+              <h3>Computer System &amp; Organization</h3>
+              <p class="lecturer">Dr. Zuriahati Mohd Yunos</p>
+              <span class="course-code">SCSC1013</span>
+              <button class="summary-trigger" type="button" data-course="0" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Computer System and Organization">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"></path></svg>
+                <span>My summary</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="academic-card">
+            <div class="card-content">
+              <img src="image/4 (1).png" class="card-img" alt="Fundamental Programming Concepts">
+              <h3>Fundamental Programming Concepts</h3>
+              <p class="lecturer">Dr. Muhammad Luqman Bin Mohd Shafie</p>
+              <span class="course-code">SCSE1013</span>
+              <button class="summary-trigger" type="button" data-course="1" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Fundamental Programming Concepts">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg>
+                <span>My summary</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="academic-card">
+            <div class="card-content">
+              <img src="image/3 (1).png" class="card-img" alt="Discrete Structure">
+              <h3>Discrete Structure</h3>
+              <p class="lecturer">AP Dr Roselina Binti Salleh@Sallehuddin</p>
+              <span class="course-code">SCSS1013</span>
+              <button class="summary-trigger" type="button" data-course="2" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Discrete Structure">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="m8 7 8 0M7.5 8l3.3 7.5m5.7-7.5-3.3 7.5"></path></svg>
+                <span>My summary</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="academic-card">
+            <div class="card-content">
+              <img src="image/2 (1).png" class="card-img" alt="Introduction to Cloud Computing">
+              <h3>Introduction to Cloud Computing</h3>
+              <p class="lecturer">Dr. Seah Choon Sen</p>
+              <span class="course-code">SCST1053</span>
+              <button class="summary-trigger" type="button" data-course="3" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Introduction to Cloud Computing">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 7 18Z"></path><path d="M12 11v7m-2.5-2.5L12 18l2.5-2.5"></path></svg>
+                <span>My summary</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="academic-card">
+            <div class="card-content">
+              <img src="image/1 (1).png" class="card-img" alt="Data Engineering Ecosystem">
+              <h3>Data Engineering Ecosystem</h3>
+              <p class="lecturer">Prof. Madya. Ts. Dr. Mohd Shahizan bin Othman</p>
+              <span class="course-code">SCST1133</span>
+              <button class="summary-trigger" type="button" data-course="4" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Data Engineering Ecosystem">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7.5" ry="3"></ellipse><path d="M4.5 5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5M4.5 11v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"></path></svg>
+                <span>My summary</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="academic-card">
+            <div class="card-content">
+              <img src="image/WhatsApp Image 2026-11-13 at 17.41.04.jpeg" class="card-img" alt="Malaysian Nation-State Aspiration">
+              <h3>Malaysian Nation-State Aspiration</h3>
+              <p class="lecturer">Dr. Yusma Fariza Yasin</p>
+              <span class="course-code">ULRS1122</span>
+              <button class="summary-trigger" type="button" data-course="5" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Malaysian Nation-State Aspiration">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9m4 11V9m6 11V9m4 11V9M3 9h18L12 3 3 9Z"></path><path d="M2 22h20"></path></svg>
+                <span>My summary</span>
+              </button>
+            </div>
+          </article>
         </div>
-      </details>
+      </section>
 
-      <!-- Course 3 -->
-      <details class="academic-card">
-        <summary class="card-toggle">
-          <img src="image/3 (1).png" class="card-img-placeholder" alt="Discrete Structure">
-          <h3>Discrete Structure</h3>
-          <p class="lecturer">AP Dr Roselina Binti Salleh@Sallehuddin</p>
-          <span class="course-code">SCSS1013</span>
-          <span class="click-hint">Click to view notes area</span>
-        </summary>
-        <div class="course-details">
-          <h4>Lecturer Notes</h4>
-          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+      <section class="semester-section" aria-labelledby="semester-two-heading">
+        <div class="semester-heading">
+          <h2 id="semester-two-heading">Year 1 · Semester 2</h2>
+          <span class="semester-label">6 courses</span>
         </div>
-      </details>
 
-      <!-- Course 4 -->
-      <details class="academic-card">
-        <summary class="card-toggle">
-          <img src="image/2 (1).png" class="card-img-placeholder" alt="Introduction to Cloud Computing">
-          <h3>Introduction to Cloud Computing</h3>
-          <p class="lecturer">Dr. Seah Choon Sen</p>
-          <span class="course-code">SCST1053</span>
-          <span class="click-hint">Click to view notes area</span>
-        </summary>
-        <div class="course-details">
-          <h4>Lecturer Notes</h4>
-          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
+        <div class="academic-grid" aria-label="Six empty course placeholders for Year 1 Semester 2">
+          <div class="empty-card" aria-label="Semester 2 course placeholder 1"></div>
+          <div class="empty-card" aria-label="Semester 2 course placeholder 2"></div>
+          <div class="empty-card" aria-label="Semester 2 course placeholder 3"></div>
+          <div class="empty-card" aria-label="Semester 2 course placeholder 4"></div>
+          <div class="empty-card" aria-label="Semester 2 course placeholder 5"></div>
+          <div class="empty-card" aria-label="Semester 2 course placeholder 6"></div>
         </div>
-      </details>
-
-      <!-- Course 5 -->
-      <details class="academic-card">
-        <summary class="card-toggle">
-          <img src="image/1 (1).png" class="card-img-placeholder" alt="Data Engineering Ecosystem">
-          <h3>Data Engineering Ecosystem</h3>
-          <p class="lecturer">Prof. Madya. Ts. Dr. Mohd Shahizan bin Othman</p>
-          <span class="course-code">SCST1133</span>
-          <span class="click-hint">Click to view notes area</span>
-        </summary>
-        <div class="course-details">
-          <h4>Lecturer Notes</h4>
-          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
-        </div>
-      </details>
-
-      <!-- Course 6 -->
-      <details class="academic-card">
-        <summary class="card-toggle">
-          <img src="image/WhatsApp Image 2026-11-13 at 17.41.04.jpeg" class="card-img-placeholder" alt="Malaysian Nation-State Aspiration">
-          <h3>Malaysian Nation-State Aspiration</h3>
-          <p class="lecturer">Dr. Yusma Fariza Yasin</p>
-          <span class="course-code">ULRS1122</span>
-          <span class="click-hint">Click to view notes area</span>
-        </summary>
-        <div class="course-details">
-          <h4>Lecturer Notes</h4>
-          <p>Add your lecture notes, slides or PDF links for this course here when you are ready.</p>
-        </div>
-      </details>
-
-    </div>
+      </section>
+    </main>
   </div>
+
+  <!-- Shared course summary window. Each course icon fills this panel with its own reflection. -->
+  <dialog class="summary-dialog" id="courseSummary" aria-labelledby="summaryTitle">
+    <div class="summary-layout">
+      <aside class="summary-rail" aria-label="Course information">
+        <span class="summary-number" id="summaryNumber">01</span>
+        <span class="summary-rail-label">YEAR 1 · SEMESTER 1</span>
+        <span class="summary-rail-code" id="summaryCode">SCSC1013</span>
+      </aside>
+      <div class="summary-main">
+        <div class="summary-topline">
+          <span class="summary-kicker" id="summaryKicker">COURSE REFLECTION</span>
+          <button class="summary-close" id="closeSummary" type="button" aria-label="Close course summary">×</button>
+        </div>
+        <h2 class="summary-title type-one" id="summaryTitle">Computer System &amp; Organization</h2>
+        <p class="summary-subtitle" id="summarySubtitle">A note on what I learned</p>
+        <hr class="summary-divider">
+        <p class="summary-copy" id="summaryCopy"></p>
+        <div class="takeaway-box">
+          <span class="takeaway-label" id="takeawayLabel">WHAT I’M TAKING FORWARD</span>
+          <p class="takeaway-text" id="takeawayText"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <footer>
     <p>&copy; 2026 Beh Yi Chen | Data Engineering E-Portfolio</p>
   </footer>
+  <script>
+    const courseSummaries = [
+      {
+        code: 'SCSC1013',
+        title: 'Computer System & Organization',
+        subtitle: 'Looking beneath the surface of a computer',
+        kicker: 'THE SYSTEM BEHIND THE SCREEN',
+        copy: 'This subject has helped me connect the parts of a computer with the instructions that make software run. Learning about instruction sets and assembly language gave me a closer look at how a processor works with low-level commands. At first, the details felt unfamiliar, but working through examples has helped me understand how information is represented and processed inside a computer.',
+        takeaway: 'I want to become more confident reading low-level instructions and explaining how hardware and software work together.',
+        type: 'type-one',
+        accent: '#637653',
+        label: '01'
+      },
+      {
+        code: 'SCSE1013',
+        title: 'Fundamental Programming Concepts',
+        subtitle: 'Turning a problem into clear steps',
+        kicker: 'LEARNING THROUGH CODE',
+        copy: 'This course introduced me to programming as a way of breaking a problem into smaller, manageable steps. Through C++ exercises, I have practised using variables, decisions, loops, functions and arrays to build solutions. Debugging has also shown me that a program rarely works perfectly on the first try. I need to understand the logic, test different cases and improve the code as I go.',
+        takeaway: 'My next goal is to write solutions more independently and explain the reasoning behind my code, not just make it run.',
+        type: 'type-two',
+        accent: '#a9684d',
+        label: '02'
+      },
+      {
+        code: 'SCSS1013',
+        title: 'Discrete Structure',
+        subtitle: 'The logic that supports computing',
+        kicker: 'THINKING IN STRUCTURES',
+        copy: 'Discrete Structure has given me a more mathematical way to describe relationships and solve problems. Working with topics such as sets, logic, relations and diagrams has taught me to pay attention to definitions and conditions. Some questions take several careful steps to solve, so I have learned to organise my reasoning instead of jumping straight to an answer.',
+        takeaway: 'I am working on making my explanations clearer and checking each step before deciding that a solution is correct.',
+        type: 'type-three',
+        accent: '#667f9b',
+        label: '03'
+      },
+      {
+        code: 'SCST1053',
+        title: 'Introduction to Cloud Computing',
+        subtitle: 'Understanding computing beyond a local machine',
+        kicker: 'EXPLORING THE CLOUD',
+        copy: 'This course has introduced me to the idea that computing resources can be provided through cloud services rather than relying only on a personal computer or local server. Through the AWS Academy materials, I have started learning how cloud services are organised and how areas such as storage support applications and data. It has helped me see why cloud knowledge is useful across many areas of computing.',
+        takeaway: 'I would like to gain more hands-on practice and become better at choosing a cloud service for a particular task.',
+        type: 'type-four',
+        accent: '#88744f',
+        label: '04'
+      },
+      {
+        code: 'SCST1133',
+        title: 'Data Engineering Ecosystem',
+        subtitle: 'Seeing how data becomes useful',
+        kicker: 'FROM DATA TO INSIGHT',
+        copy: 'This subject has helped me see that data engineering involves more than simply collecting or moving data. I am beginning to understand the wider data lifecycle and how data is prepared, managed and made available for others to use. Coursework and industry talks have also given me a better sense of how technical knowledge, communication and thoughtful decisions come together in real data-related work.',
+        takeaway: 'I want to keep connecting the concepts from class with practical examples and understand how each stage fits into a complete data workflow.',
+        type: 'type-five',
+        accent: '#647d79',
+        label: '05'
+      },
+      {
+        code: 'ULRS1122',
+        title: 'Malaysian Nation-State Aspiration',
+        subtitle: 'Looking at identity, society and shared history',
+        kicker: 'UNDERSTANDING OUR CONTEXT',
+        copy: 'This course has encouraged me to think about Malaysia’s history, society and national identity from more than one perspective. Through class discussions and assignments, I have considered how culture, community and shared experiences shape the country. Analysing materials such as the film Talentime also reminded me to support my views with examples and to consider the different experiences represented in a story.',
+        takeaway: 'I hope to become more thoughtful when discussing social issues and more aware of the perspectives that shape a diverse society.',
+        type: 'type-six',
+        accent: '#946a65',
+        label: '06'
+      }
+    ];
 
+    const summaryDialog = document.getElementById('courseSummary');
+    const summaryTitle = document.getElementById('summaryTitle');
+    const summaryCopy = document.getElementById('summaryCopy');
+    const takeawayText = document.getElementById('takeawayText');
+
+    document.querySelectorAll('.summary-trigger').forEach(button => {
+      button.addEventListener('click', () => {
+        const course = courseSummaries[Number(button.dataset.course)];
+        if (!course) return;
+
+        document.getElementById('summaryNumber').textContent = course.label;
+        document.getElementById('summaryCode').textContent = course.code;
+        document.getElementById('summaryKicker').textContent = course.kicker;
+        summaryTitle.textContent = course.title;
+        summaryTitle.className = `summary-title ${course.type}`;
+        document.getElementById('summarySubtitle').textContent = course.subtitle;
+        summaryCopy.textContent = course.copy;
+        takeawayText.textContent = course.takeaway;
+        summaryDialog.style.setProperty('--topic-accent', course.accent);
+        summaryDialog.showModal();
+      });
+    });
+
+    document.getElementById('closeSummary').addEventListener('click', () => {
+      summaryDialog.close();
+    });
+
+    summaryDialog.addEventListener('click', event => {
+      if (event.target === summaryDialog) summaryDialog.close();
+    });
+  </script>
 </body>
 </html>
