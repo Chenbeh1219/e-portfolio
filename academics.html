@@ -4,294 +4,627 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f3f1e9">
+  <meta name="description" content="Beh Yi Chen's Year 1 academic subjects and personal course reflections at Universiti Teknologi Malaysia.">
   <title>Beh Yi Chen | Academic Repository</title>
 
   <style>
     :root {
-      --bg-base: #f3f1e9;
-      --bg-card: #fffefa;
-      --accent: #71816b;
-      --accent-dark: #53634d;
-      --accent-soft: #e9ede5;
-      --text-main: #292d27;
-      --text-muted: #77796f;
-      --border: #deded3;
-      --shadow: 0 8px 24px rgba(47, 53, 42, 0.07);
+      color-scheme: light;
+      --paper: #f3f1e9;
+      --paper-light: #fbfaf5;
+      --paper-deep: #e9e6dc;
+      --ink: #292d27;
+      --muted: #74786e;
+      --sage: #71816b;
+      --sage-dark: #53634d;
+      --sage-soft: #e9ede5;
+      --rust: #b86c4e;
+      --line: #deded3;
+      --shadow-sm: 0 8px 24px rgba(47, 53, 42, .06);
+      --shadow-lg: 0 18px 42px rgba(47, 53, 42, .11);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Aptos, Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     }
 
-    html { scroll-behavior: smooth; }
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, sans-serif;
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
     }
 
     body {
-      background: var(--bg-base);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 2.5rem 1.5rem;
       min-height: 100vh;
+      margin: 0;
+      padding: 30px 22px 22px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(113, 129, 107, .10), transparent 23rem),
+        radial-gradient(circle at 94% 36%, rgba(184, 108, 78, .07), transparent 22rem),
+        var(--paper);
+      font-family: var(--sans);
+      line-height: 1.65;
     }
 
-    .container { max-width: 1000px; margin: 0 auto; }
+    button,
+    a { -webkit-tap-highlight-color: transparent; }
+
+    button { font: inherit; }
+    a { color: inherit; }
+    ::selection { color: var(--ink); background: #d6dfce; }
+
+    .page-shell {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    /* Top navigation */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 38px;
+    }
 
     .back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 2.5rem;
-      padding: 0.6rem 1.25rem;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
+      gap: 9px;
+      min-height: 42px;
+      padding: 9px 15px;
       border: 1px solid #d5ddcf;
-      border-radius: 7px;
+      border-radius: 999px;
+      background: rgba(233, 237, 229, .88);
+      color: var(--sage-dark);
+      font-size: .86rem;
+      font-weight: 700;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
     }
 
     .back-btn:hover {
-      background: #dfe7d9;
       transform: translateY(-2px);
+      border-color: #bdc9b5;
+      background: #e1e8dc;
     }
 
-    .back-btn:focus-visible {
-      outline: 3px solid #9aa98f;
-      outline-offset: 3px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 3.5rem;
-    }
-
-    h1 {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: clamp(2.2rem, 5vw, 3rem);
-      font-weight: 600;
-      letter-spacing: -1px;
-      margin-bottom: 0.8rem;
-      color: var(--text-main);
-    }
-
-    h1 span { color: var(--accent-dark); }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    .semester-section { margin-bottom: 3.5rem; }
-
-    .semester-heading {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      margin-bottom: 1.35rem;
-      padding-bottom: 0.8rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .semester-heading h2 {
-      color: var(--text-main);
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: clamp(1.55rem, 3vw, 2rem);
-      font-weight: 600;
-    }
-
-    .semester-label {
-      display: inline-block;
-      padding: 0.28rem 0.7rem;
-      border-radius: 5px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 0.72rem;
-      font-weight: 750;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .academic-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-      align-items: stretch;
-    }
-
-    .academic-card {
-      min-width: 0;
-      background: var(--bg-card);
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .academic-card:hover {
-      border-color: #aab7a1;
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(47, 53, 42, 0.10);
-    }
-
-    .card-content {
-      min-height: 100%;
-      padding: 1.5rem;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .card-img {
-      display: block;
-      width: 100%;
-      height: 130px;
-      object-fit: cover;
-      background-color: #e8e7df;
-      border-radius: 8px;
-      margin-bottom: 1.25rem;
-      border: 1px solid var(--border);
-    }
-
-    .academic-card h3 {
-      font-size: 1.08rem;
-      color: var(--text-main);
-      margin-bottom: 0.5rem;
-      text-transform: uppercase;
-      letter-spacing: 0.025em;
-      flex-grow: 1;
-    }
-
-    .lecturer {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .course-code {
-      display: inline-block;
-      border: 1px solid #cbd5c4;
-      background: var(--accent-soft);
-      padding: 0.35rem 1.2rem;
-      border-radius: 5px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      letter-spacing: 0.8px;
-    }
-
-    /* Small subject icon that opens the course reflection */
-    .summary-trigger {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem;
-      margin-top: 1.1rem;
-      padding: 0.55rem 0.85rem;
-      border: 1px solid #d5ddcf;
-      border-radius: 999px;
-      background: #f5f6f0;
-      color: var(--accent-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .summary-trigger:hover {
-      background: var(--accent-soft);
-      border-color: #aab7a1;
-      transform: translateY(-2px);
-    }
-
-    .summary-trigger:focus-visible,
-    .summary-close:focus-visible {
-      outline: 3px solid #9aa98f;
-      outline-offset: 3px;
-    }
-
-    .summary-trigger svg {
+    .back-btn svg,
+    .top-note svg,
+    .semester-icon svg,
+    .summary-trigger svg,
+    .summary-close svg,
+    .takeaway-label svg {
       width: 17px;
       height: 17px;
       flex: 0 0 auto;
-      stroke: currentColor;
       fill: none;
+      stroke: currentColor;
       stroke-width: 1.8;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
 
-    /* Course summary dialog: editorial split layout with a compact side rail */
+    .top-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .top-note svg { color: var(--rust); }
+
+    /* Page introduction */
+    .page-header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin-bottom: 54px;
+      padding: clamp(28px, 5vw, 56px);
+      border: 1px solid rgba(217, 213, 201, .88);
+      border-radius: 22px;
+      background: rgba(251, 250, 245, .78);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .page-header::after {
+      position: absolute;
+      z-index: -1;
+      right: -54px;
+      bottom: -160px;
+      width: 330px;
+      height: 330px;
+      border: 1px solid rgba(113, 129, 107, .18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(113, 129, 107, .035), 0 0 0 58px rgba(113, 129, 107, .025);
+      content: "";
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 13px;
+      color: var(--sage-dark);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 2px;
+      background: var(--rust);
+      content: "";
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 7vw, 5.1rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+
+    h1 span {
+      color: var(--sage-dark);
+      font-style: italic;
+    }
+
+    .header-bottom {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 22px;
+    }
+
+    .header-description {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .header-mark {
+      display: grid;
+      width: 62px;
+      height: 62px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #d7ddcf;
+      border-radius: 18px;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      transform: rotate(4deg);
+    }
+
+    .header-mark svg {
+      width: 30px;
+      height: 30px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .quick-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 25px;
+    }
+
+    .quick-fact {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 254, 250, .72);
+      color: #62675c;
+      font-size: .76rem;
+      font-weight: 650;
+    }
+
+    .quick-fact strong {
+      color: var(--sage-dark);
+      font-family: var(--mono);
+      font-size: .76rem;
+    }
+
+    /* Semester sections */
+    .semester-section { margin-bottom: 58px; }
+
+    .semester-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .semester-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .semester-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #d8dfd1;
+      border-radius: 13px;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+    }
+
+    .semester-icon svg { width: 21px; height: 21px; }
+
+    .semester-kicker {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--rust);
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .semester-heading h2 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+
+    .semester-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border: 1px solid #d5ddcf;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage-dark);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .semester-count::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      content: "";
+    }
+
+    /* Subject cards */
+    .academic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .academic-card {
+      --course-accent: var(--sage-dark);
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--paper-light);
+      box-shadow: var(--shadow-sm);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .academic-card:nth-child(2) { --course-accent: #a9684d; }
+    .academic-card:nth-child(3) { --course-accent: #667f9b; }
+    .academic-card:nth-child(4) { --course-accent: #88744f; }
+    .academic-card:nth-child(5) { --course-accent: #647d79; }
+    .academic-card:nth-child(6) { --course-accent: #946a65; }
+
+    .academic-card::before {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: var(--course-accent);
+      content: "";
+      transform: scaleX(.22);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    .academic-card:hover {
+      transform: translateY(-5px);
+      border-color: #c5cebc;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .academic-card:hover::before { transform: scaleX(1); }
+
+    .card-content {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 15px;
+    }
+
+    .card-image-wrap {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 17px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--paper-deep);
+    }
+
+    .card-image-wrap::after {
+      position: absolute;
+      inset: 48% 0 0;
+      background: linear-gradient(180deg, transparent, rgba(31, 39, 29, .12));
+      content: "";
+      pointer-events: none;
+    }
+
+    .card-img {
+      display: block;
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .academic-card:hover .card-img { transform: scale(1.045); }
+
+    .course-number {
+      position: absolute;
+      z-index: 1;
+      top: 10px;
+      left: 10px;
+      display: grid;
+      width: 31px;
+      height: 31px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 9px;
+      background: rgba(251, 250, 245, .92);
+      color: var(--course-accent);
+      font-family: var(--mono);
+      font-size: .74rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(25, 30, 22, .1);
+    }
+
+    .card-course-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .course-category {
+      color: var(--course-accent);
+      font-size: .62rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .course-code {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border: 1px solid color-mix(in srgb, var(--course-accent) 23%, white);
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--course-accent) 8%, white);
+      color: var(--course-accent);
+      font-family: var(--mono);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .025em;
+      white-space: nowrap;
+    }
+
+    .academic-card h3 {
+      min-height: 2.55em;
+      margin: 0 0 7px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: 1.18;
+    }
+
+    .lecturer {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      min-height: 2.8em;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: .77rem;
+      line-height: 1.45;
+    }
+
+    .lecturer svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+      fill: none;
+      stroke: var(--course-accent);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .summary-trigger {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding: 10px 12px;
+      border: 1px solid color-mix(in srgb, var(--course-accent) 26%, white);
+      border-radius: 9px;
+      background: color-mix(in srgb, var(--course-accent) 7%, white);
+      color: var(--course-accent);
+      font-size: .79rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .summary-trigger:hover {
+      transform: translateY(-1px);
+      background: var(--course-accent);
+      color: #fffefa;
+    }
+
+    .summary-trigger-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-trigger svg { width: 17px; height: 17px; }
+    .summary-trigger .trigger-arrow { width: 15px; height: 15px; transition: transform .2s ease; }
+    .summary-trigger:hover .trigger-arrow { transform: translateX(3px); }
+
+    .summary-trigger:focus-visible,
+    .back-btn:focus-visible,
+    .summary-close:focus-visible {
+      outline: 3px solid #9aa98f;
+      outline-offset: 3px;
+    }
+
+    /* Semester 2 remains intentionally blank */
+    .empty-card {
+      position: relative;
+      min-height: 220px;
+      overflow: hidden;
+      border: 1px dashed #d0d2c6;
+      border-radius: 17px;
+      background: rgba(251, 250, 245, .48);
+    }
+
+    .empty-card::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(113, 129, 107, .18);
+      border-radius: 50%;
+      color: rgba(83, 99, 77, .35);
+      content: "+";
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 26px;
+      text-align: center;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Course summary dialog */
     .summary-dialog {
-      width: min(760px, calc(100vw - 30px));
+      width: min(780px, calc(100vw - 28px));
       max-width: none;
-      max-height: min(760px, calc(100vh - 30px));
+      max-height: min(780px, calc(100dvh - 28px));
       margin: auto;
       padding: 0;
       overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: var(--bg-card);
-      color: var(--text-main);
-      box-shadow: 0 28px 90px rgba(32, 39, 29, 0.25);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 19px;
+      background: var(--paper-light);
+      color: var(--ink);
+      box-shadow: 0 28px 90px rgba(32, 39, 29, .28);
     }
 
     .summary-dialog::backdrop {
-      background: rgba(35, 40, 32, 0.62);
-      backdrop-filter: blur(5px);
+      background: rgba(35, 40, 32, .64);
+      backdrop-filter: blur(6px);
     }
 
     .summary-layout {
       display: grid;
-      grid-template-columns: 145px minmax(0, 1fr);
-      min-height: 430px;
-      max-height: min(760px, calc(100vh - 30px));
+      grid-template-columns: 142px minmax(0, 1fr);
+      min-height: 455px;
+      max-height: min(780px, calc(100dvh - 28px));
     }
 
     .summary-rail {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
-      padding: 1.5rem 1.2rem;
-      background: var(--topic-accent, var(--accent-dark));
+      gap: 20px;
+      padding: 24px 19px;
+      background: var(--topic-accent, var(--sage-dark));
       color: #fffefa;
     }
 
     .summary-number {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 3.4rem;
+      font-family: var(--serif);
+      font-size: 3.35rem;
       line-height: 1;
-      opacity: 0.9;
+      opacity: .92;
     }
 
     .summary-rail-label {
-      font-size: 0.67rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      line-height: 1.5;
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      line-height: 1.55;
       text-transform: uppercase;
       writing-mode: vertical-rl;
       transform: rotate(180deg);
     }
 
     .summary-rail-code {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
       overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: .69rem;
+      font-weight: 800;
+      letter-spacing: .04em;
     }
 
     .summary-main {
       min-width: 0;
-      padding: clamp(1.35rem, 4vw, 2.4rem);
+      padding: clamp(22px, 4vw, 38px);
       overflow-y: auto;
     }
 
@@ -299,225 +632,329 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.7rem;
+      gap: 14px;
+      margin-bottom: 27px;
     }
 
     .summary-kicker {
-      color: var(--topic-accent, var(--accent-dark));
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
+      color: var(--topic-accent, var(--sage-dark));
+      font-size: .67rem;
+      font-weight: 900;
+      letter-spacing: .17em;
       text-transform: uppercase;
     }
 
     .summary-close {
       display: inline-grid;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       flex: 0 0 auto;
       place-items: center;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 50%;
-      background: #f7f6f0;
-      color: var(--text-main);
+      background: #f6f5ef;
+      color: var(--ink);
       font-size: 1.2rem;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background .2s ease, transform .2s ease;
     }
 
     .summary-close:hover {
-      background: var(--accent-soft);
       transform: rotate(90deg);
+      background: var(--sage-soft);
     }
 
     .summary-title {
-      margin: 0 0 0.55rem;
-      color: var(--text-main);
-      font-size: clamp(1.8rem, 4vw, 2.65rem);
-      line-height: 1.05;
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: clamp(1.9rem, 4.2vw, 2.8rem);
+      line-height: 1.04;
       overflow-wrap: break-word;
     }
 
-    /* Three restrained font families, with a different treatment for every subject */
-    .summary-title.type-one { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; letter-spacing: -0.055em; }
-    .summary-title.type-two { font-family: 'Arial Black', Arial, sans-serif; font-weight: 900; letter-spacing: -0.065em; }
-    .summary-title.type-three { font-family: 'Courier New', monospace; font-weight: 700; letter-spacing: -0.075em; }
-    .summary-title.type-four { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 500; letter-spacing: -0.045em; }
-    .summary-title.type-five { font-family: Arial, sans-serif; font-weight: 800; letter-spacing: 0.025em; text-transform: uppercase; }
-    .summary-title.type-six { font-family: 'Trebuchet MS', Arial, sans-serif; font-weight: 700; letter-spacing: -0.04em; }
+    /* Each subject has a distinct but restrained heading treatment */
+    .summary-title.type-one { font-family: var(--serif); font-weight: 500; letter-spacing: -.06em; }
+    .summary-title.type-two { font-family: "Arial Black", Arial, sans-serif; font-weight: 900; letter-spacing: -.07em; }
+    .summary-title.type-three { font-family: var(--mono); font-weight: 700; letter-spacing: -.075em; }
+    .summary-title.type-four { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -.045em; }
+    .summary-title.type-five { font-family: var(--sans); font-weight: 850; letter-spacing: .015em; text-transform: uppercase; }
+    .summary-title.type-six { font-family: "Trebuchet MS", Arial, sans-serif; font-weight: 700; letter-spacing: -.045em; }
 
     .summary-subtitle {
-      margin: 0 0 1.4rem;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
     }
 
     .summary-divider {
       width: 58px;
       height: 3px;
-      margin: 1.25rem 0;
+      margin: 23px 0 20px;
       border: 0;
-      background: var(--topic-accent, var(--accent-dark));
+      background: var(--topic-accent, var(--sage-dark));
     }
 
     .summary-copy {
-      max-width: 58ch;
+      max-width: 59ch;
       color: #555a51;
-      font-size: 0.98rem;
-      line-height: 1.85;
+      font-size: .98rem;
+      line-height: 1.9;
     }
 
     .takeaway-box {
-      margin-top: 1.7rem;
-      padding: 1rem 1.1rem;
-      border-left: 3px solid var(--topic-accent, var(--accent-dark));
-      background: #f4f5ef;
+      margin-top: 27px;
+      padding: 16px 18px;
+      border-left: 3px solid var(--topic-accent, var(--sage-dark));
+      border-radius: 0 10px 10px 0;
+      background: #f1f3ed;
     }
 
     .takeaway-label {
-      display: block;
-      margin-bottom: 0.35rem;
-      color: var(--topic-accent, var(--accent-dark));
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.13em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      color: var(--topic-accent, var(--sage-dark));
+      font-size: .65rem;
+      font-weight: 900;
+      letter-spacing: .13em;
       text-transform: uppercase;
     }
 
-    .takeaway-text {
-      color: var(--text-main);
-      font-size: 0.9rem;
-      line-height: 1.65;
-    }
+    .takeaway-label svg { width: 15px; height: 15px; }
 
-    /* Empty semester-two placeholders */
-    .empty-card {
-      min-height: 205px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: rgba(255, 254, 250, 0.72);
-      box-shadow: var(--shadow);
+    .takeaway-text {
+      color: var(--ink);
+      font-size: .9rem;
+      line-height: 1.7;
     }
 
     footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 66px;
+      padding: 23px 12px 8px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+      letter-spacing: .025em;
       text-align: center;
-      padding: 3rem 1rem 1.5rem;
-      color: var(--text-muted);
-      margin-top: 4rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
     }
 
-    @media (max-width: 600px) {
-      body { padding: 1.5rem 1rem; }
-      .back-btn { margin-bottom: 2rem; }
-      header { margin-bottom: 2.5rem; }
-      .academic-grid { gap: 1rem; }
-      .semester-heading { align-items: flex-start; flex-direction: column; gap: 0.45rem; }
-      .empty-card { min-height: 150px; }
-      .summary-layout { grid-template-columns: 1fr; min-height: 0; }
-      .summary-rail { flex-direction: row; align-items: center; min-height: 62px; padding: 0.7rem 1rem; }
-      .summary-number { font-size: 1.7rem; }
-      .summary-rail-label { writing-mode: initial; transform: none; }
-      .summary-rail-code { text-align: right; }
-      .summary-main { max-height: calc(100dvh - 110px); }
+    footer span { color: var(--rust); }
+
+    @media (max-width: 900px) {
+      .academic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 620px) {
+      body { padding: 18px 13px; }
+      .topbar { margin-bottom: 25px; }
+      .top-note { font-size: .62rem; letter-spacing: .08em; }
+      .page-header { margin-bottom: 40px; padding: 25px 21px; border-radius: 17px; }
+      .header-bottom { align-items: center; }
+      .header-description { font-size: .9rem; }
+      .header-mark { width: 48px; height: 48px; border-radius: 14px; }
+      .header-mark svg { width: 24px; height: 24px; }
+      .quick-facts { gap: 7px; margin-top: 19px; }
+      .quick-fact { padding: 5px 9px; font-size: .68rem; }
+      .semester-section { margin-bottom: 43px; }
+      .semester-heading { align-items: flex-start; }
+      .semester-title-wrap { gap: 10px; }
+      .semester-icon { width: 37px; height: 37px; border-radius: 11px; }
+      .semester-count { padding: 6px 9px; font-size: .63rem; }
+      .academic-grid { grid-template-columns: 1fr; gap: 13px; }
+      .card-content { padding: 13px; }
+      .card-img { height: 175px; }
+      .academic-card h3 { min-height: 0; }
+      .lecturer { min-height: 0; }
+      .empty-card { min-height: 125px; }
+      .summary-dialog { width: calc(100vw - 18px); max-height: calc(100dvh - 18px); border-radius: 15px; }
+      .summary-layout { grid-template-columns: 1fr; min-height: 0; max-height: calc(100dvh - 18px); }
+      .summary-rail { flex-direction: row; align-items: center; min-height: 58px; padding: 10px 15px; }
+      .summary-number { font-size: 1.65rem; }
+      .summary-rail-label { writing-mode: initial; transform: none; font-size: .58rem; }
+      .summary-rail-code { text-align: right; font-size: .63rem; }
+      .summary-main { max-height: calc(100dvh - 90px); padding: 22px 20px 25px; }
+      .summary-topline { margin-bottom: 20px; }
+      .summary-title { font-size: clamp(1.75rem, 9vw, 2.3rem); }
+      .summary-copy { font-size: .92rem; }
+      footer { margin-top: 45px; }
+    }
+
+    @media (max-width: 360px) {
+      .top-note { display: none; }
+      .semester-heading { flex-direction: column; gap: 9px; }
+      .header-mark { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="index.html" class="back-btn">
-      <span aria-hidden="true">←</span> Back to Portfolio
-    </a>
+  <div class="page-shell">
+    <div class="topbar">
+      <a href="index.html" class="back-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"></path><path d="M8 12h12"></path></svg>
+        <span>Back to home</span>
+      </a>
+      <div class="top-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8M8 11h7"></path></svg>
+        UTM · Data Engineering
+      </div>
+    </div>
 
-    <header>
-      <h1>Academic <span>Repository</span></h1>
-      <p>My coursework and subjects at Universiti Teknologi Malaysia.</p>
+    <header class="page-header">
+      <div class="eyebrow">My learning record · Year 1</div>
+      <h1>Academic <span>Repository.</span></h1>
+      <div class="header-bottom">
+        <p class="header-description">A place to keep track of the subjects I'm studying, the ideas I'm exploring and what I'm learning along the way.</p>
+        <div class="header-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path><path d="M8 7h8M8 11h6"></path></svg>
+        </div>
+      </div>
+      <div class="quick-facts" aria-label="Academic overview">
+        <span class="quick-fact"><strong>06</strong> Semester 1 subjects</span>
+        <span class="quick-fact"><strong>UTM</strong> Skudai</span>
+        <span class="quick-fact"><strong>01</strong> Academic year</span>
+      </div>
     </header>
 
     <main>
       <section class="semester-section" aria-labelledby="semester-one-heading">
         <div class="semester-heading">
-          <h2 id="semester-one-heading">Year 1 · Semester 1</h2>
-          <span class="semester-label">6 courses</span>
+          <div class="semester-title-wrap">
+            <span class="semester-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5v16M8 7h8M8 11h7"></path></svg>
+            </span>
+            <div>
+              <span class="semester-kicker">01 · First half</span>
+              <h2 id="semester-one-heading">Year 1 · Semester 1</h2>
+            </div>
+          </div>
+          <span class="semester-count">6 subjects</span>
         </div>
 
         <div class="academic-grid">
           <article class="academic-card">
             <div class="card-content">
-              <img src="image/5 (1).png" class="card-img" alt="Computer System and Organization">
+              <div class="card-image-wrap">
+                <span class="course-number">01</span>
+                <img src="image/5 (1).png" class="card-img" alt="Computer System and Organization course cover">
+              </div>
+              <div class="card-course-topline">
+                <span class="course-category">Computer systems</span>
+                <span class="course-code">SCSC1013</span>
+              </div>
               <h3>Computer System &amp; Organization</h3>
-              <p class="lecturer">Dr. Zuriahati Mohd Yunos</p>
-              <span class="course-code">SCSC1013</span>
+              <p class="lecturer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V20"></path></svg>Dr. Zuriahati Mohd Yunos</p>
               <button class="summary-trigger" type="button" data-course="0" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Computer System and Organization">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"></path></svg>
-                <span>My summary</span>
+                <span class="summary-trigger-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M8 8h8M8 12h6"></path></svg>My summary</span>
+                <svg class="trigger-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
               </button>
             </div>
           </article>
 
           <article class="academic-card">
             <div class="card-content">
-              <img src="image/4 (1).png" class="card-img" alt="Fundamental Programming Concepts">
+              <div class="card-image-wrap">
+                <span class="course-number">02</span>
+                <img src="image/4 (1).png" class="card-img" alt="Fundamental Programming Concepts course cover">
+              </div>
+              <div class="card-course-topline">
+                <span class="course-category">Programming</span>
+                <span class="course-code">SCSE1013</span>
+              </div>
               <h3>Fundamental Programming Concepts</h3>
-              <p class="lecturer">Dr. Muhammad Luqman Bin Mohd Shafie</p>
-              <span class="course-code">SCSE1013</span>
+              <p class="lecturer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V20"></path></svg>Dr. Muhammad Luqman Bin Mohd Shafie</p>
               <button class="summary-trigger" type="button" data-course="1" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Fundamental Programming Concepts">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg>
-                <span>My summary</span>
+                <span class="summary-trigger-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg>My summary</span>
+                <svg class="trigger-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
               </button>
             </div>
           </article>
 
           <article class="academic-card">
             <div class="card-content">
-              <img src="image/3 (1).png" class="card-img" alt="Discrete Structure">
+              <div class="card-image-wrap">
+                <span class="course-number">03</span>
+                <img src="image/3 (1).png" class="card-img" alt="Discrete Structure course cover">
+              </div>
+              <div class="card-course-topline">
+                <span class="course-category">Mathematical logic</span>
+                <span class="course-code">SCSS1013</span>
+              </div>
               <h3>Discrete Structure</h3>
-              <p class="lecturer">AP Dr Roselina Binti Salleh@Sallehuddin</p>
-              <span class="course-code">SCSS1013</span>
+              <p class="lecturer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V20"></path></svg>AP Dr Roselina Binti Salleh@Sallehuddin</p>
               <button class="summary-trigger" type="button" data-course="2" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Discrete Structure">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="m8 7 8 0M7.5 8l3.3 7.5m5.7-7.5-3.3 7.5"></path></svg>
-                <span>My summary</span>
+                <span class="summary-trigger-label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="m8 7 8 0M7.5 8l3.3 7.5m5.7-7.5-3.3 7.5"></path></svg>My summary</span>
+                <svg class="trigger-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
               </button>
             </div>
           </article>
 
           <article class="academic-card">
             <div class="card-content">
-              <img src="image/2 (1).png" class="card-img" alt="Introduction to Cloud Computing">
+              <div class="card-image-wrap">
+                <span class="course-number">04</span>
+                <img src="image/2 (1).png" class="card-img" alt="Introduction to Cloud Computing course cover">
+              </div>
+              <div class="card-course-topline">
+                <span class="course-category">Cloud technology</span>
+                <span class="course-code">SCST1053</span>
+              </div>
               <h3>Introduction to Cloud Computing</h3>
-              <p class="lecturer">Dr. Seah Choon Sen</p>
-              <span class="course-code">SCST1053</span>
+              <p class="lecturer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V20"></path></svg>Dr. Seah Choon Sen</p>
               <button class="summary-trigger" type="button" data-course="3" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Introduction to Cloud Computing">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 7 18Z"></path><path d="M12 11v7m-2.5-2.5L12 18l2.5-2.5"></path></svg>
-                <span>My summary</span>
+                <span class="summary-trigger-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 7 18Z"></path><path d="M12 11v7m-2.5-2.5L12 18l2.5-2.5"></path></svg>My summary</span>
+                <svg class="trigger-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
               </button>
             </div>
           </article>
 
           <article class="academic-card">
             <div class="card-content">
-              <img src="image/1 (1).png" class="card-img" alt="Data Engineering Ecosystem">
+              <div class="card-image-wrap">
+                <span class="course-number">05</span>
+                <img src="image/1 (1).png" class="card-img" alt="Data Engineering Ecosystem course cover">
+              </div>
+              <div class="card-course-topline">
+                <span class="course-category">Data engineering</span>
+                <span class="course-code">SCST1133</span>
+              </div>
               <h3>Data Engineering Ecosystem</h3>
-              <p class="lecturer">Prof. Madya. Ts. Dr. Mohd Shahizan bin Othman</p>
-              <span class="course-code">SCST1133</span>
+              <p class="lecturer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V20"></path></svg>Prof. Madya. Ts. Dr. Mohd Shahizan bin Othman</p>
               <button class="summary-trigger" type="button" data-course="4" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Data Engineering Ecosystem">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7.5" ry="3"></ellipse><path d="M4.5 5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5M4.5 11v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"></path></svg>
-                <span>My summary</span>
+                <span class="summary-trigger-label"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7.5" ry="3"></ellipse><path d="M4.5 5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V5M4.5 11v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"></path></svg>My summary</span>
+                <svg class="trigger-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
               </button>
             </div>
           </article>
 
           <article class="academic-card">
             <div class="card-content">
-              <img src="image/WhatsApp Image 2026-11-13 at 17.41.04.jpeg" class="card-img" alt="Malaysian Nation-State Aspiration">
+              <div class="card-image-wrap">
+                <span class="course-number">06</span>
+                <img src="image/WhatsApp Image 2026-11-13 at 17.41.04.jpeg" class="card-img" alt="Malaysian Nation-State Aspiration course cover">
+              </div>
+              <div class="card-course-topline">
+                <span class="course-category">Society &amp; nation</span>
+                <span class="course-code">ULRS1122</span>
+              </div>
               <h3>Malaysian Nation-State Aspiration</h3>
-              <p class="lecturer">Dr. Yusma Fariza Yasin</p>
-              <span class="course-code">ULRS1122</span>
+              <p class="lecturer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20v-1.5A5.5 5.5 0 0 1 9 13h0a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.4V20"></path></svg>Dr. Yusma Fariza Yasin</p>
               <button class="summary-trigger" type="button" data-course="5" aria-haspopup="dialog" aria-controls="courseSummary" aria-label="Read summary for Malaysian Nation-State Aspiration">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9m4 11V9m6 11V9m4 11V9M3 9h18L12 3 3 9Z"></path><path d="M2 22h20"></path></svg>
-                <span>My summary</span>
+                <span class="summary-trigger-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9m4 11V9m6 11V9m4 11V9M3 9h18L12 3 3 9Z"></path><path d="M2 22h20"></path></svg>My summary</span>
+                <svg class="trigger-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
               </button>
             </div>
           </article>
@@ -526,8 +963,16 @@
 
       <section class="semester-section" aria-labelledby="semester-two-heading">
         <div class="semester-heading">
-          <h2 id="semester-two-heading">Year 1 · Semester 2</h2>
-          <span class="semester-label">6 courses</span>
+          <div class="semester-title-wrap">
+            <span class="semester-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"></path><circle cx="12" cy="12" r="9"></circle></svg>
+            </span>
+            <div>
+              <span class="semester-kicker">02 · Next chapter</span>
+              <h2 id="semester-two-heading">Year 1 · Semester 2</h2>
+            </div>
+          </div>
+          <span class="semester-count">6 spaces</span>
         </div>
 
         <div class="academic-grid" aria-label="Six empty course placeholders for Year 1 Semester 2">
@@ -540,9 +985,15 @@
         </div>
       </section>
     </main>
+
+    <footer>
+      <span aria-hidden="true">✳</span>
+      <p>© 2026 Beh Yi Chen · Academic Repository</p>
+      <span aria-hidden="true">✳</span>
+    </footer>
   </div>
 
-  <!-- Shared course summary window. Each course icon fills this panel with its own reflection. -->
+  <!-- One reusable summary window, populated from the selected subject -->
   <dialog class="summary-dialog" id="courseSummary" aria-labelledby="summaryTitle">
     <div class="summary-layout">
       <aside class="summary-rail" aria-label="Course information">
@@ -553,23 +1004,25 @@
       <div class="summary-main">
         <div class="summary-topline">
           <span class="summary-kicker" id="summaryKicker">COURSE REFLECTION</span>
-          <button class="summary-close" id="closeSummary" type="button" aria-label="Close course summary">×</button>
+          <button class="summary-close" id="closeSummary" type="button" aria-label="Close course summary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
         </div>
         <h2 class="summary-title type-one" id="summaryTitle">Computer System &amp; Organization</h2>
         <p class="summary-subtitle" id="summarySubtitle">A note on what I learned</p>
         <hr class="summary-divider">
         <p class="summary-copy" id="summaryCopy"></p>
         <div class="takeaway-box">
-          <span class="takeaway-label" id="takeawayLabel">WHAT I’M TAKING FORWARD</span>
+          <span class="takeaway-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14a6 6 0 1 1 8 0c-.8.6-1 1.2-1 2H9c0-.8-.2-1.4-1-2Z"></path></svg>
+            What I'm taking forward
+          </span>
           <p class="takeaway-text" id="takeawayText"></p>
         </div>
       </div>
     </div>
   </dialog>
 
-  <footer>
-    <p>&copy; 2026 Beh Yi Chen | Data Engineering E-Portfolio</p>
-  </footer>
   <script>
     const courseSummaries = [
       {
@@ -644,22 +1097,28 @@
     const summaryTitle = document.getElementById('summaryTitle');
     const summaryCopy = document.getElementById('summaryCopy');
     const takeawayText = document.getElementById('takeawayText');
+    let lastSummaryTrigger = null;
+
+    function openCourseSummary(index, trigger) {
+      const course = courseSummaries[index];
+      if (!course || summaryDialog.open) return;
+
+      lastSummaryTrigger = trigger;
+      document.getElementById('summaryNumber').textContent = course.label;
+      document.getElementById('summaryCode').textContent = course.code;
+      document.getElementById('summaryKicker').textContent = course.kicker;
+      summaryTitle.textContent = course.title;
+      summaryTitle.className = `summary-title ${course.type}`;
+      document.getElementById('summarySubtitle').textContent = course.subtitle;
+      summaryCopy.textContent = course.copy;
+      takeawayText.textContent = course.takeaway;
+      summaryDialog.style.setProperty('--topic-accent', course.accent);
+      summaryDialog.showModal();
+    }
 
     document.querySelectorAll('.summary-trigger').forEach(button => {
       button.addEventListener('click', () => {
-        const course = courseSummaries[Number(button.dataset.course)];
-        if (!course) return;
-
-        document.getElementById('summaryNumber').textContent = course.label;
-        document.getElementById('summaryCode').textContent = course.code;
-        document.getElementById('summaryKicker').textContent = course.kicker;
-        summaryTitle.textContent = course.title;
-        summaryTitle.className = `summary-title ${course.type}`;
-        document.getElementById('summarySubtitle').textContent = course.subtitle;
-        summaryCopy.textContent = course.copy;
-        takeawayText.textContent = course.takeaway;
-        summaryDialog.style.setProperty('--topic-accent', course.accent);
-        summaryDialog.showModal();
+        openCourseSummary(Number(button.dataset.course), button);
       });
     });
 
@@ -669,6 +1128,12 @@
 
     summaryDialog.addEventListener('click', event => {
       if (event.target === summaryDialog) summaryDialog.close();
+    });
+
+    summaryDialog.addEventListener('close', () => {
+      if (lastSummaryTrigger && document.contains(lastSummaryTrigger)) {
+        lastSummaryTrigger.focus();
+      }
     });
   </script>
 </body>
