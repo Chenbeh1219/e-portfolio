@@ -326,6 +326,160 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+
+    /* Reflection buttons on every project card */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+    }
+
+    .reflection-trigger,
+    .video-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 38px;
+      padding: 0.48rem 0.8rem;
+      border: 1px solid #d2d9c9;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .reflection-trigger:hover,
+    .video-trigger:hover {
+      background: #dce4d3;
+      transform: translateY(-1px);
+    }
+
+    .reflection-trigger svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .video-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      min-height: 165px;
+      margin-bottom: 1.2rem;
+      padding: 1.2rem;
+      border: 1px solid #d8d7ce;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #253b32, #68765e);
+      color: #fffefa;
+      text-align: center;
+    }
+
+    .video-play-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      background: rgba(255,255,255,.14);
+      font-size: 1.25rem;
+    }
+
+    .video-preview strong { display: block; font-size: 0.98rem; }
+    .video-preview span { display: block; margin-top: 3px; color: rgba(255,255,255,.82); font-size: .8rem; }
+
+    .reflection-modal {
+      width: min(760px, calc(100vw - 32px));
+      height: min(760px, 88vh);
+    }
+
+    .reflection-body {
+      height: calc(100% - 64px);
+      overflow-y: auto;
+      padding: 1.2rem;
+      background: #f7f5ee;
+    }
+
+    .reflection-intro {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: .93rem;
+    }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+    }
+
+    .reflection-item {
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fffefa;
+    }
+
+    .reflection-item h3 {
+      margin: 0 0 .45rem;
+      color: var(--accent-dark);
+      font-size: .92rem;
+    }
+
+    .reflection-item p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: .88rem;
+      line-height: 1.6;
+    }
+
+    .reflection-note {
+      margin-top: .9rem;
+      padding: .9rem 1rem;
+      border: 1px solid #e4d8b3;
+      border-radius: 12px;
+      background: #fff6df;
+      color: #655333;
+      font-size: .86rem;
+    }
+
+    .video-modal {
+      width: min(1000px, calc(100vw - 32px));
+      height: min(760px, 88vh);
+    }
+
+    .video-frame-wrap {
+      width: 100%;
+      height: calc(100% - 64px);
+      padding: 1rem;
+      background: #161a17;
+    }
+
+    .video-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+    }
+
+    @media (max-width: 600px) {
+      .reflection-grid { grid-template-columns: 1fr; }
+      .reflection-body { padding: .9rem; }
+      .video-modal { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+      .video-frame-wrap { height: calc(100% - 64px); padding: .5rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -356,7 +510,13 @@
           <h2>Industry Talk: Creative Thinking</h2>
           <p>SCST1133, Section 04. A group assignment based on Dr. Zahari Othman's talk about creative thinking and higher-order thinking skills.</p>
         </div>
-        <span class="badge">INDUSTRY TALK</span>
+        <div class="card-actions">
+          <span class="badge">INDUSTRY TALK</span>
+          <button class="reflection-trigger" type="button" data-reflection="creative" aria-label="Read my Creative Thinking reflection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+            My reflection
+          </button>
+        </div>
       </article>
 
       <!-- Box 2: Industry Talk - ORTECH -->
@@ -377,16 +537,35 @@
           <h2>Industry Talk: ORTECH</h2>
           <p>SCST1133, Section 04. A session with Muhammad Haziq, Manager of Analytics Engineering at ORTECH, held on 24 November 2026 at DK7, Block N24.</p>
         </div>
-        <span class="badge">INDUSTRY TALK</span>
+        <div class="card-actions">
+          <span class="badge">INDUSTRY TALK</span>
+          <button class="reflection-trigger" type="button" data-reflection="ortech" aria-label="Read my ORTECH reflection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+            My reflection
+          </button>
+        </div>
       </article>
 
-      <!-- Lab 3 -->
+      <!-- Box 3: Data Engineering Lifecycle video -->
       <article class="lab-card">
         <div>
-          <h2>Lab 3: Data Structures</h2>
-          <p>Implementing optimized arrays, pointer management, and custom object models for data handling.</p>
+          <button class="poster-trigger" id="openLifecycleVideo" type="button" aria-label="Watch the Data Engineering Lifecycle video">
+            <div class="video-preview">
+              <div class="video-play-icon" aria-hidden="true">▶</div>
+              <div><strong>Watch the video</strong><span>Opens in this page</span></div>
+            </div>
+            <span class="poster-hint">Click to watch on YouTube</span>
+          </button>
+          <h2>VIDEO: DATA ENGINEERING LIFECYCLE</h2>
+          <p>A learning video introducing the data engineering lifecycle.</p>
         </div>
-        <span class="badge">LAB 03</span>
+        <div class="card-actions">
+          <span class="badge">VIDEO</span>
+          <button class="reflection-trigger" type="button" data-reflection="lifecycle" aria-label="Read my Data Engineering Lifecycle reflection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+            My reflection
+          </button>
+        </div>
       </article>
 
       <!-- Lab 4 -->
@@ -395,7 +574,13 @@
           <h2>Lab 4: System Modeling</h2>
           <p>Designing system workflows, entity-relationship schemas, and structural architectural diagrams.</p>
         </div>
-        <span class="badge">LAB 04</span>
+        <div class="card-actions">
+          <span class="badge">LAB 04</span>
+          <button class="reflection-trigger" type="button" data-reflection="lab4" aria-label="Read my Lab 4 reflection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+            My reflection
+          </button>
+        </div>
       </article>
 
       <!-- Lab 5 -->
@@ -404,7 +589,13 @@
           <h2>Lab 5: Pipeline &amp; Integration</h2>
           <p>Connecting distributed data sources, parsing high-speed data streams, and managing relational databases.</p>
         </div>
-        <span class="badge">LAB 05</span>
+        <div class="card-actions">
+          <span class="badge">LAB 05</span>
+          <button class="reflection-trigger" type="button" data-reflection="lab5" aria-label="Read my Lab 5 reflection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+            My reflection
+          </button>
+        </div>
       </article>
 
       <!-- Capstone Project -->
@@ -413,7 +604,13 @@
           <h2>Capstone Project</h2>
           <p>Comprehensive end-to-end data engineering ecosystem implementation and stress testing.</p>
         </div>
-        <span class="badge project">PROJECT</span>
+        <div class="card-actions">
+          <span class="badge project">PROJECT</span>
+          <button class="reflection-trigger" type="button" data-reflection="capstone" aria-label="Read my Capstone Project reflection">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+            My reflection
+          </button>
+        </div>
       </article>
     </main>
   </div>
@@ -455,6 +652,39 @@
     </div>
   </dialog>
 
+
+
+  <!-- Data Engineering Lifecycle YouTube viewer -->
+  <dialog class="pdf-modal video-modal" id="lifecycleVideoModal" aria-labelledby="lifecycleVideoTitle">
+    <div class="modal-header">
+      <div class="modal-heading">
+        <strong id="lifecycleVideoTitle">VIDEO: DATA ENGINEERING LIFECYCLE</strong>
+        <span>YouTube learning resource</span>
+      </div>
+      <div class="modal-actions">
+        <a class="pdf-link" href="https://www.youtube.com/watch?v=cTn8fXS4wlc&amp;t=1s" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+        <button class="modal-close" id="closeLifecycleVideo" type="button" aria-label="Close video viewer">&times;</button>
+      </div>
+    </div>
+    <div class="video-frame-wrap">
+      <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/cTn8fXS4wlc?start=1" title="Data Engineering Lifecycle video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </dialog>
+
+  <!-- One reusable reflection viewer for all six cards -->
+  <dialog class="pdf-modal reflection-modal" id="reflectionModal" aria-labelledby="reflectionModalTitle">
+    <div class="modal-header">
+      <div class="modal-heading">
+        <strong id="reflectionModalTitle">My reflection</strong>
+        <span id="reflectionModalSubtitle">Notes on what I learned</span>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-close" id="closeReflectionModal" type="button" aria-label="Close reflection">&times;</button>
+      </div>
+    </div>
+    <div class="reflection-body" id="reflectionBody"></div>
+  </dialog>
+
   <script>
     function setupModal(openBtnId, closeBtnId, modalId, fallbackUrl) {
       const openBtn = document.getElementById(openBtnId);
@@ -479,6 +709,150 @@
 
     setupModal('openCreativeThinkingPdf', 'closeCreativeThinkingPdf', 'creativeThinkingModal', 'image/S04-G2.pdf');
     setupModal('openOrtechPoster', 'closeOrtechPoster', 'ortechModal', 'image/ortech-talk.webp');
+
+
+    // Open the Data Engineering Lifecycle video in the on-page viewer.
+    const lifecycleOpen = document.getElementById('openLifecycleVideo');
+    const lifecycleModal = document.getElementById('lifecycleVideoModal');
+    const lifecycleClose = document.getElementById('closeLifecycleVideo');
+    if (lifecycleOpen && lifecycleModal && lifecycleClose) {
+      lifecycleOpen.addEventListener('click', () => lifecycleModal.showModal());
+      lifecycleModal.addEventListener('close', () => {
+        const frame = lifecycleModal.querySelector('iframe');
+        frame.src = frame.src;
+      });
+      lifecycleClose.addEventListener('click', () => {
+        lifecycleModal.close();
+        const frame = lifecycleModal.querySelector('iframe');
+        frame.src = frame.src; // stop playback when the viewer closes
+      });
+      lifecycleModal.addEventListener('click', event => {
+        if (event.target === lifecycleModal) {
+          lifecycleModal.close();
+          const frame = lifecycleModal.querySelector('iframe');
+          frame.src = frame.src;
+        }
+      });
+    }
+
+    // Reflection notes. The first is based on my section of the SCST1133 report.
+    // Other cards show honest prompts until I add my own notes.
+    const reflectionContent = {
+      creative: {
+        title: 'Industry Talk: Creative Thinking',
+        subtitle: 'SCST1133 · Section 04',
+        intro: 'Working on this assignment helped me connect thinking skills with the way I approach computer science and data engineering tasks.',
+        items: [
+          ['My contribution', 'I wrote the section on applying higher-order thinking skills in computer science and data engineering, using metacognition, problem-solving and decision-making as examples.'],
+          ['What I learned', 'I learned that good problem-solving is not just about getting an answer. It also involves checking my own thinking, understanding the problem and comparing possible solutions.'],
+          ['Connection to my studies', 'These ideas are useful when programming and debugging. Breaking a problem into smaller parts and reviewing each step can help me understand why a solution works.'],
+          ['My next step', 'I want to use AI tools to explore ideas and support my learning, while making sure I can explain the logic and understand the solution myself.']
+        ],
+        note: 'This reflection is based on my contribution and personal reflection in the Group S04-G2 report.'
+      },
+      ortech: {
+        title: 'Industry Talk: ORTECH',
+        subtitle: 'SCST1133 · Muhammad Haziq, Analytics Engineering Manager',
+        intro: 'I attended this industry talk to learn more about analytics engineering in a professional setting.',
+        items: [
+          ['What I want to remember', 'I will add the main ideas from the speaker and any examples that helped me understand the role of analytics engineering.'],
+          ['What I learned', 'I will record the ideas or practices from the session that were new to me and how they relate to what I am studying.'],
+          ['Questions I still have', 'I want to note any questions about the tools, workflows or skills used in analytics engineering.'],
+          ['My next step', 'After reviewing my notes, I will add one or two things I would like to explore further.']
+        ],
+        note: 'Personal notes for this talk have not been added yet. These prompts are here for me to complete.'
+      },
+      lifecycle: {
+        title: 'Data Engineering Lifecycle',
+        subtitle: 'Video learning resource',
+        intro: 'I have added this video as a learning resource. I will complete this reflection after watching it and taking notes.',
+        items: [
+          ['Key ideas', 'Add the main stages or concepts from the video that I understood.'],
+          ['What became clearer', 'Note how the stages relate to one another and to the work of a data engineer.'],
+          ['Questions', 'Record any terms or parts of the lifecycle that I want to understand better.'],
+          ['How I can apply it', 'Connect one idea from the video to a course topic, lab or future project.']
+        ],
+        note: 'Reflection to be completed after watching the video.'
+      },
+      lab4: {
+        title: 'Lab 4: System Modeling',
+        subtitle: 'Practical lab reflection',
+        intro: 'This space is ready for my notes about the system modeling lab.',
+        items: [
+          ['What I worked on', 'Add the diagrams, models or tasks I completed for this lab.'],
+          ['What I learned', 'Write down the main concept that became clearer to me.'],
+          ['What I found difficult', 'Note any part I needed to review or practise again.'],
+          ['My next step', 'Record what I would improve or practise in the next exercise.']
+        ],
+        note: 'Reflection to be added after I complete and review the lab.'
+      },
+      lab5: {
+        title: 'Lab 5: Pipeline & Integration',
+        subtitle: 'Practical lab reflection',
+        intro: 'This space is ready for my notes about the pipeline and integration lab.',
+        items: [
+          ['What I worked on', 'Add the tools, data sources or integration tasks I used.'],
+          ['What I learned', 'Describe what I understood about connecting and managing data.'],
+          ['What I found difficult', 'Note any issue I had to troubleshoot or learn more about.'],
+          ['My next step', 'Record what I want to practise or improve next time.']
+        ],
+        note: 'Reflection to be added after I complete and review the lab.'
+      },
+      capstone: {
+        title: 'Capstone Project',
+        subtitle: 'Project reflection',
+        intro: 'This space is ready for a reflection on my contribution to the project.',
+        items: [
+          ['My role', 'Add the part of the project I was responsible for.'],
+          ['What I learned', 'Describe the skills or concepts I used or developed.'],
+          ['Challenges', 'Note a problem the team faced and how we approached it.'],
+          ['What I would improve', 'Record what I would do differently in a future project.']
+        ],
+        note: 'Reflection to be added when the project work is complete.'
+      }
+    };
+
+    const reflectionModal = document.getElementById('reflectionModal');
+    const reflectionBody = document.getElementById('reflectionBody');
+    document.querySelectorAll('[data-reflection]').forEach(button => {
+      button.addEventListener('click', () => {
+        const data = reflectionContent[button.dataset.reflection];
+        if (!data) return;
+        document.getElementById('reflectionModalTitle').textContent = data.title;
+        document.getElementById('reflectionModalSubtitle').textContent = data.subtitle;
+        reflectionBody.replaceChildren();
+
+        const intro = document.createElement('p');
+        intro.className = 'reflection-intro';
+        intro.textContent = data.intro;
+        reflectionBody.appendChild(intro);
+
+        const grid = document.createElement('div');
+        grid.className = 'reflection-grid';
+        data.items.forEach(([heading, paragraph]) => {
+          const item = document.createElement('section');
+          item.className = 'reflection-item';
+          const h3 = document.createElement('h3');
+          h3.textContent = heading;
+          const p = document.createElement('p');
+          p.textContent = paragraph;
+          item.append(h3, p);
+          grid.appendChild(item);
+        });
+        reflectionBody.appendChild(grid);
+
+        const note = document.createElement('div');
+        note.className = 'reflection-note';
+        note.textContent = data.note;
+        reflectionBody.appendChild(note);
+        reflectionModal.showModal();
+      });
+    });
+
+    document.getElementById('closeReflectionModal').addEventListener('click', () => reflectionModal.close());
+    reflectionModal.addEventListener('click', event => {
+      if (event.target === reflectionModal) reflectionModal.close();
+    });
   </script>
 </body>
 </html>
