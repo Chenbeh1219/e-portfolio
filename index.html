@@ -117,6 +117,76 @@
 
     .menu-icon-btn .icon { width: 20px; height: 20px; }
 
+    /* A small onboarding nudge that points visitors to the portfolio menu. */
+    .menu-hint {
+      position: fixed;
+      z-index: 1002;
+      top: 15px;
+      left: 84px;
+      display: block;
+      width: min(290px, calc(100vw - 102px));
+      padding: 9px 31px 9px 13px;
+      color: var(--ink);
+      background: rgba(251, 249, 243, .97);
+      border: 1px solid rgba(70, 82, 63, .2);
+      border-radius: 13px;
+      box-shadow: 0 7px 22px rgba(40, 44, 39, .1);
+      animation: menu-hint-enter .55s ease both;
+      transition: opacity .2s ease, visibility .2s ease, transform .2s ease;
+    }
+
+    .menu-hint-kicker {
+      display: block;
+      color: var(--sage-dark);
+      font-size: .58rem;
+      font-weight: 850;
+      letter-spacing: .13em;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .menu-hint p {
+      margin: 3px 0 0;
+      font-size: .73rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .menu-hint-close {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      display: grid;
+      width: 21px;
+      height: 21px;
+      place-items: center;
+      padding: 0;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 50%;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .menu-hint-close:hover {
+      color: var(--ink);
+      background: var(--sage-wash);
+    }
+
+    .menu-hint.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      pointer-events: none;
+    }
+
+    @keyframes menu-hint-enter {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .side-drawer {
       position: fixed;
       z-index: 1005;
@@ -735,6 +805,8 @@
     }
 
     @media (max-width: 650px) {
+      .menu-hint { top: 14px; left: 81px; width: calc(100vw - 96px); padding: 8px 29px 8px 11px; }
+      .menu-hint p { font-size: .7rem; }
       html { scroll-padding-top: 76px; }
       #hero-section { padding: 100px 25px 55px; }
       .hero-inner { grid-template-columns: 1fr; gap: 43px; }
@@ -802,6 +874,14 @@
     aria-label="Open navigation menu" aria-controls="sideDrawer" aria-expanded="false" id="menuButton">
     <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
   </button>
+
+  <!-- Short guide for first-time visitors. -->
+  <aside class="menu-hint" id="menuHint" role="note" aria-label="Navigation tip">
+    <span class="menu-hint-kicker" data-en="Explore the portfolio" data-ms="Terokai portfolio">Explore the portfolio</span>
+    <p data-en="Click the menu to view my projects, coursework and activities."
+       data-ms="Klik menu untuk melihat projek, tugasan dan aktiviti saya.">Click the menu to view my projects, coursework and activities.</p>
+    <button class="menu-hint-close" id="menuHintClose" type="button" aria-label="Dismiss navigation tip">×</button>
+  </aside>
 
   <!-- Slide-out navigation -->
   <aside id="sideDrawer" class="side-drawer" aria-label="Additional navigation" aria-hidden="true" inert>
@@ -1116,8 +1196,22 @@
     const drawer = document.getElementById('sideDrawer');
     const drawerOverlay = document.getElementById('drawerOverlay');
     const menuButton = document.getElementById('menuButton');
+    const menuHint = document.getElementById('menuHint');
+    const menuHintClose = document.getElementById('menuHintClose');
+
+    function hideMenuHint() {
+      menuHint.classList.add('is-hidden');
+      menuHint.setAttribute('aria-hidden', 'true');
+      menuHint.inert = true;
+    }
+
+    menuHintClose.addEventListener('click', () => {
+      hideMenuHint();
+      menuButton.focus();
+    });
 
     function setDrawerState(isOpen) {
+      if (isOpen) hideMenuHint();
       drawer.classList.toggle('open', isOpen);
       drawerOverlay.classList.toggle('active', isOpen);
       drawer.setAttribute('aria-hidden', String(!isOpen));
@@ -1192,7 +1286,10 @@
       });
     }
 
-    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) hideMenuHint();
+      updateScrollState();
+    }, { passive: true });
     window.addEventListener('resize', updateScrollState);
 
     /* =========================================================
